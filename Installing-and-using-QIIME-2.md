@@ -1,4 +1,4 @@
-This document describes how to install the QIIME 2 framework, some QIIME 2 interfaces, and some QIIME 2 plugins. It illustrates how to use the system to do a basic analysis on test data files. To run these steps, you'll first want to install [Miniconda](http://conda.pydata.org/miniconda.html) if you don't already have it installed (this isn't a hard requirement, but will simplify installing and using QIIME 2 if you're not an experienced Python developer). 
+This document describes how to install the QIIME 2 framework, some QIIME 2 interfaces, and some QIIME 2 plugins. It then illustrates how to use the system to do a basic analysis on test data files using two different interfaces. To run this demo, you'll want to install [Miniconda](http://conda.pydata.org/miniconda.html) if you don't already have it installed (this isn't a hard requirement, but will simplify installing and using QIIME 2 if you're not an experienced Python developer). 
 
 # Create a working directory and download example QIIME 2 artifact files
 
@@ -15,12 +15,11 @@ Then, download these demo ``.qtf`` (QIIME artifact) files to that directory:
 
 # Install QIIME 2 framework and command line interface
 
-First we'll install ``qiime``, which is the QIIME 2 framework, and ``q2cli``, which is the QIIME 2 command line interface.
-Since there are not official releases of these packages yet, you can install the development versions as follows. *(The `setuptools` specification seems to be required due to an issue described [here](https://github.com/pypa/setuptools/issues/523).)*
+First we'll install ``qiime``, which is the QIIME 2 framework, and ``q2cli``, which is the QIIME 2 command line interface, in a new Python 3 conda environment. Since there are not official releases of these packages yet, you can install the development versions as follows. *(The `setuptools` specification seems to be required due to an issue described [here](https://github.com/pypa/setuptools/issues/523).)*
 
 ```bash
-conda create -n q2cli python=3.5 jupyter scikit-bio 'setuptools<20.5.0' -c biocore
-source activate q2cli
+conda create -n q2test python=3.5 jupyter scikit-bio 'setuptools<20.5.0' -c biocore
+source activate q2test
 # install qiime and q2cli
 pip install https://github.com/biocore/qiime2/archive/master.zip https://github.com/qiime2/q2cli/archive/master.zip
 ```
