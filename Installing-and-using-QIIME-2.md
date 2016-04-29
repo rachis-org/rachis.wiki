@@ -1,3 +1,5 @@
+**Disclaimer:** *This wiki page is temporary documentation for QIIME 2 while we're in our pre-alpha-release development stage. These are primarily geared toward QIIME developers or users who are interested in experimenting with a pre-release version of QIIME 2. When we have our first official alpha release, these instructions will be available on the QIIME website, and will be much simpler. These instructions will currently will not work on Windows.*
+
 This document describes how to install the QIIME 2 framework, some QIIME 2 interfaces, and some QIIME 2 plugins. It then illustrates how to use the system to do a basic analysis on test data files using two different interfaces. To run this demo, you'll want to install [Miniconda](http://conda.pydata.org/miniconda.html) if you don't already have it installed (this isn't a hard requirement, but will simplify installing and using QIIME 2 if you're not an experienced Python developer). 
 
 # Create a working directory and download example QIIME 2 artifact files
@@ -5,8 +7,8 @@ This document describes how to install the QIIME 2 framework, some QIIME 2 inter
 Start by creating a directory to work in and changing to that directory:
 
 ```bash
-$ mkdir qiime2-test
-$ cd qiime2-test
+mkdir qiime2-test
+cd qiime2-test
 ```
 
 Then, download these demo ``.qtf`` (QIIME artifact) files to that directory: 
@@ -21,10 +23,10 @@ First we'll install ``qiime``, which is the QIIME 2 framework, and ``q2cli``, wh
 conda create -n q2test python=3.5 jupyter scikit-bio 'setuptools<20.5.0' -c biocore
 source activate q2test
 # install qiime and q2cli
-pip install https://github.com/biocore/qiime2/archive/master.zip https://github.com/qiime2/q2cli/archive/master.zip
+pip install https://github.com/qiime2/qiime2/archive/master.zip https://github.com/qiime2/q2cli/archive/master.zip
 ```
 
-You can now run ``qiime --help`` to see the available commands. You can discover what plugins you currently have installed with ``qiime plugins``
+You can now run ``qiime --help`` to see the available commands. You can discover what plugins you currently have installed with ``qiime --plugins``.
 
 ```bash
 qiime --help
