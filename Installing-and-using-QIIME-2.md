@@ -5,8 +5,8 @@ This document describes how to install the QIIME 2 framework, some QIIME 2 inter
 Start by creating a directory to work in and changing to that directory:
 
 ```bash
-$ mkdir qiime2-test
-$ cd qiime2-test
+mkdir qiime2-test
+cd qiime2-test
 ```
 
 Then, download these demo ``.qtf`` (QIIME artifact) files to that directory: 
