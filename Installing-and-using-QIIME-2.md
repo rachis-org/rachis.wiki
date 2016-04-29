@@ -11,9 +11,10 @@ mkdir qiime2-test
 cd qiime2-test
 ```
 
-Then, download these demo ``.qtf`` (QIIME artifact) files to that directory: 
+Next, download these demo ``.qtf`` (QIIME artifact) files and Jupyter notebook config to that directory: 
  * [`table.qtf`](https://github.com/qiime2/q2d3/raw/master/demo/analysis-dir/table.qtf)
- * [`phylogeny.qtf`](https://github.com/qiime2/q2d3/raw/master/demo/analysis-dir/phylogeny.qtf).
+ * [`phylogeny.qtf`](https://github.com/qiime2/q2d3/raw/master/demo/analysis-dir/phylogeny.qtf)
+ * [`jupyter_notebook_config.py`](https://github.com/qiime2/q2d3/raw/master/demo/analysis-dir/jupyter_notebook_config.py) (this file will not be necessary in the future)
 
 # Install QIIME 2 framework and command line interface
 
