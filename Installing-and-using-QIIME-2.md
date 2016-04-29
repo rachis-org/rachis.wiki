@@ -55,7 +55,7 @@ qiime --plugins
 qiime diversity --help
 ```
 
-Next you should try to run a command that actually does some work. ``qiime diversity feature_table_to_pcoa`` is a good one to try. Here's the command I ran:
+Next you should try to run a command that actually does some work. ``qiime diversity feature_table_to_pcoa`` is a good one to try.
 
 ```bash
 qiime diversity feature_table_to_pcoa --feature_table table.qtf --phylogeny phylogeny.qtf --metric unweighted_unifrac --depth 50 --distance_matrix uu-dm.qtf --pcoa_results uu-pc.qtf
@@ -79,14 +79,22 @@ q2d3 serve
 
 This will bring up a new web browser window that looks like the following:
 
+[[images/q2d3-1.png]]
+
 In the top pane, you'll see the installed plugins which each define their available workflows. Notice that these are the same plugins and workflows that are available through the command line interface above. In the bottom pane you'll see the artifacts that the system knows about. If you ran the full demo above, you should see four artifacts: the two that you downloaded, and the two that were created when you ran your command.
 
 Choose the ``feature_table_to_pcoa`` workflow, which will open a new page that looks like the following:
 
+[[images/q2d3-2.png]]
+
 On this page, you'll select your inputs and name your outputs. The inputs corresponding to QIIME artifacts (``feature_table`` and ``phylogeny`` here) will be populated with the available artifacts that are of the correct type. Fill in the remaining values as illustrated in the above screenshot, and then click ``Go!``. This will open a Jupyter Notebook that will allow you to run your analysis:
+
+[[images/q2d3-3.png]]
 
 On this page, you can spend a minute reviewing the code that will be run and then selecting ``Cells > Run All``. This will execute all of the cells the the notebook, which in this case will compute a weighted UniFrac distance matrix, and then run principal coordinates analysis on that matrix.
 
 After this completes, you can navigate back to the previous tab in your web browser. *After refreshing the page* you'll notice that you now have two new artifacts resulting from running that workflow:
+
+[[images/q2d3-4.png]]
 
 You should spend a few minutes experimenting with other workflows. When you're done, you can stop the server by returning to your command terminal and entering control-C.
