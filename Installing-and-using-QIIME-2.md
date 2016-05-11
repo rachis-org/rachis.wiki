@@ -61,7 +61,7 @@ qiime diversity --help
 Next you should try to run a command that actually does some work. ``qiime diversity feature_table_to_pcoa`` is a good one to try.
 
 ```bash
-qiime diversity feature_table_to_pcoa --feature_table feature-table-frequency.qtf --phylogeny phylogeny.qtf --metric unweighted_unifrac --depth 50 --distance_matrix uu-dm.qtf --pcoa_results uu-pc.qtf
+qiime diversity feature_table_to_pcoa --feature_table feature-table-frequency.qtf --phylogeny phylogeny.qtf --metric unweighted_unifrac --depth 50 --distance_matrix distance-matrix.qtf --pcoa_results pcoa-results.qtf
 ```
 
 # q2d3: a prototype web/Jupyter interface
