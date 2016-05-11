@@ -12,8 +12,8 @@ cd qiime2-test
 ```
 
 Next, download these demo ``.qtf`` (QIIME artifact) files and Jupyter notebook config to that directory: 
- * [`table.qtf`](https://github.com/qiime2/q2d3/raw/master/demo/analysis-dir/table.qtf)
- * [`phylogeny.qtf`](https://github.com/qiime2/q2d3/raw/master/demo/analysis-dir/phylogeny.qtf)
+ * [`feature-table-frequency.qtf`](https://github.com/qiime2/q2-types/raw/master/q2_types/tests/data/feature-table-frequency.qtf)
+ * [`phylogeny.qtf`](https://github.com/qiime2/q2-types/raw/master/q2_types/tests/data/phylogeny.qtf)
  * [`jupyter_notebook_config.py`](https://github.com/qiime2/q2d3/raw/master/demo/analysis-dir/jupyter_notebook_config.py) (this file will not be necessary in the future)
 
 # Install QIIME 2 framework and command line interface
@@ -35,14 +35,14 @@ qiime --plugins
 qiime --version
 ```
 
-There's not much to do without some plugins, so install the ``feature-table`` plugin and execute the ``qiime --plugins`` command again.
+There's not much to do without some plugins, so install the ``q2-types`` and ``q2-feature-table`` plugins and execute the ``qiime --plugins`` command again.
 
 ```bash
-pip install https://github.com/qiime2/q2-feature-table/archive/master.zip
+pip install https://github.com/qiime2/q2-types/archive/master.zip https://github.com/qiime2/q2-feature-table/archive/master.zip
 qiime --plugins
 ```
 
-You should now see that you have one plugin installed.
+All plugins that define workflows will be list here, so you should now see that you have one plugin installed.
 
 If you call ``qiime --help`` again, you'll see that you now have a new command available, corresponding to that plugin. To see what subcommands that plugin defines, call it with ``-help``:
 
@@ -50,7 +50,7 @@ If you call ``qiime --help`` again, you'll see that you now have a new command a
 qiime feature-table --help
 ```
 
-Install the ``diversity`` plugin as well. You'll then have two plugins installed, as well as a couple more workflows.
+Install the ``q2-diversity`` plugin as well. You'll then have two plugins installed, as well as a couple more workflows.
 
 ```bash
 pip install https://github.com/qiime2/q2-diversity/archive/master.zip
@@ -61,7 +61,7 @@ qiime diversity --help
 Next you should try to run a command that actually does some work. ``qiime diversity feature_table_to_pcoa`` is a good one to try.
 
 ```bash
-qiime diversity feature_table_to_pcoa --feature_table table.qtf --phylogeny phylogeny.qtf --metric unweighted_unifrac --depth 50 --distance_matrix uu-dm.qtf --pcoa_results uu-pc.qtf
+qiime diversity feature_table_to_pcoa --feature_table feature-table-frequency.qtf --phylogeny phylogeny.qtf --metric unweighted_unifrac --depth 50 --distance_matrix uu-dm.qtf --pcoa_results uu-pc.qtf
 ```
 
 # q2d3: a prototype web/Jupyter interface
@@ -84,7 +84,7 @@ This will bring up a new web browser window that looks like the following:
 
 [[images/q2d3-1.png]]
 
-In the top pane, you'll see the installed plugins which each define their available workflows. Notice that these are the same plugins and workflows that are available through the command line interface above. In the bottom pane you'll see the artifacts that the system knows about. If you ran the full demo above, you should see four artifacts: the two that you downloaded, and the two that were created when you ran your command.
+In the top pane, you'll see the installed plugins which each define their available workflows. Notice that these are the same plugins and workflows that are available through the command line interface above. In the bottom pane you'll see the artifacts that the system knows about. If you ran the full demo above, you should see four artifacts: the two that you downloaded, and the two that were created when you ran your command. (The artifact you downloaded above, ``feature-table-frequency.qtf``, is referred to as ``table.qtf`` in these illustrations.)
 
 Choose the ``feature_table_to_pcoa`` workflow, which will open a new page that looks like the following:
 
