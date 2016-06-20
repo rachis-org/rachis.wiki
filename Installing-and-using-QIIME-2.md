@@ -42,15 +42,15 @@ pip install https://github.com/qiime2/q2-types/archive/master.zip https://github
 qiime --plugins
 ```
 
-All plugins that define workflows will be list here, so you should now see that you have one plugin installed.
+All installed plugins will be listed here, so you should now see that you have two plugins installed.
 
-If you call ``qiime --help`` again, you'll see that you now have a new command available, corresponding to that plugin. To see what subcommands that plugin defines, call it with ``-help``:
+If you call ``qiime --help`` again, you'll see that you now have two new commands available, corresponding to those plugins. To see what subcommands the ``q2-feature-table`` plugin defines, call it with ``--help``:
 
 ```bash
 qiime feature-table --help
 ```
 
-Install the ``q2-diversity`` plugin as well. You'll then have two plugins installed, as well as a couple more workflows.
+Install the ``q2-diversity`` plugin as well. You'll then have three plugins installed, as well as a couple more workflows.
 
 ```bash
 pip install https://github.com/qiime2/q2-diversity/archive/master.zip
