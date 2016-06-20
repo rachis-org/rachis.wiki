@@ -11,9 +11,9 @@ mkdir qiime2-test
 cd qiime2-test
 ```
 
-Next, download these demo ``.qzf`` (QIIME artifact) files and Jupyter notebook config to that directory: 
- * [`feature-table-frequency.qzf`](https://github.com/qiime2/q2-types/raw/master/q2_types/tests/data/feature-table-frequency.qzf)
- * [`phylogeny.qzf`](https://github.com/qiime2/q2-types/raw/master/q2_types/tests/data/phylogeny.qzf)
+Next, download these demo ``.qza`` (QIIME zipped artifact) files and Jupyter notebook config to that directory: 
+ * [`feature-table-frequency.qza`](https://github.com/qiime2/q2-types/raw/master/q2_types/tests/data/feature-table-frequency.qza)
+ * [`phylogeny.qza`](https://github.com/qiime2/q2-types/raw/master/q2_types/tests/data/phylogeny.qza)
  * [`jupyter_notebook_config.py`](https://github.com/qiime2/q2d3/raw/master/jupyter_notebook_config.py) (this file will not be necessary in the future)
 
 # Install QIIME 2 framework and command line interface
@@ -61,7 +61,7 @@ qiime diversity --help
 Next you should try to run a command that actually does some work. ``qiime diversity feature_table_to_pcoa`` is a good one to try.
 
 ```bash
-qiime diversity feature_table_to_pcoa --feature_table feature-table-frequency.qzf --phylogeny phylogeny.qzf --metric unweighted_unifrac --depth 50 --distance_matrix distance-matrix.qzf --pcoa_results pcoa-results.qzf
+qiime diversity feature_table_to_pcoa --feature_table feature-table-frequency.qza --phylogeny phylogeny.qza --metric unweighted_unifrac --depth 50 --distance_matrix distance-matrix.qza --pcoa_results pcoa-results.qza
 ```
 
 # q2d3: a prototype web/Jupyter interface
@@ -84,7 +84,7 @@ This will bring up a new web browser window that looks like the following:
 
 [[images/q2d3-1.png]]
 
-In the top pane, you'll see the installed plugins which each define their available workflows. Notice that these are the same plugins and workflows that are available through the command line interface above. In the bottom pane you'll see the artifacts that the system knows about. If you ran the full demo above, you should see four artifacts: the two that you downloaded, and the two that were created when you ran your command. (The artifact you downloaded above, ``feature-table-frequency.qzf``, is referred to as ``table.qzf`` in these illustrations.)
+In the top pane, you'll see the installed plugins which each define their available workflows. Notice that these are the same plugins and workflows that are available through the command line interface above. In the bottom pane you'll see the artifacts that the system knows about. If you ran the full demo above, you should see four artifacts: the two that you downloaded, and the two that were created when you ran your command. (The artifact you downloaded above, ``feature-table-frequency.qza``, is referred to as ``table.qza`` in these illustrations.)
 
 Choose the ``feature_table_to_pcoa`` workflow, which will open a new page that looks like the following:
 
