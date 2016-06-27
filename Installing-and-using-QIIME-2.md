@@ -17,6 +17,7 @@ cd qiime2-test
 Next, download these demo ``.qza`` (QIIME zipped artifact) files and Jupyter notebook config to that directory: 
  * [`feature-table-frequency.qza`](https://github.com/qiime2/q2-types/raw/master/q2_types/tests/data/feature-table-frequency.qza)
  * [`phylogeny.qza`](https://github.com/qiime2/q2-types/raw/master/q2_types/tests/data/phylogeny.qza)
+ * [`q2-demo-sample-md.tsv`](https://dl.dropboxusercontent.com/u/2868868/q2-demo-sample-md.tsv)
  * [`jupyter_notebook_config.py`](https://github.com/qiime2/q2d3/raw/master/jupyter_notebook_config.py) (this file will not be necessary in the future)
 
 # Install QIIME 2 framework and command line interface
