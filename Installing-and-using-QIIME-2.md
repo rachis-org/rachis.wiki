@@ -1,4 +1,6 @@
-<h1>IMPORTANT!</h1><h2>These instructions do not work, we are currently re-factoring several things and will update the instructions within 24 hours (6/27/16)</h2>
+<h1>IMPORTANT: this tutorial is temporarily broken.</h1>
+<b>These instructions temporarily do not work as we are currently re-factoring several things in preparation for the alpha release. We will update the instructions within 24 hours (6/27/16)</b>
+
 **Disclaimer:** *This wiki page is temporary documentation for QIIME 2 while we're in our pre-alpha-release development stage. These are primarily geared toward QIIME developers or users who are interested in experimenting with a pre-release version of QIIME 2. When we have our first official alpha release, these instructions will be available on the QIIME website, and will be much simpler. These instructions will currently will not work on Windows.*
 
 This document describes how to install the QIIME 2 framework, some QIIME 2 interfaces, and some QIIME 2 plugins. It then illustrates how to use the system to do a basic analysis on test data files using two different interfaces. To run this demo, you'll want to install [Miniconda](http://conda.pydata.org/miniconda.html) if you don't already have it installed (this isn't a hard requirement, but will simplify installing and using QIIME 2 if you're not an experienced Python developer). 
