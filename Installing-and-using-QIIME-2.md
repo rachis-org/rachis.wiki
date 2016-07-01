@@ -90,7 +90,7 @@ open uu-emperor/data/index.html
 
 *We'll soon be adding direct support through the command line interface for opening these results.*
 
-# q2d3: a prototype web/Jupyter interface
+# Install graphical user interface
 
 **IMPORTANT: this section of the tutorial is temporarily broken as we transition from the q2d3 prototype interface to [qiime-studio](https://github.com/qiime2/qiime-studio) for our alpha release. These instructions will not work, but are being left here to give a general idea of how the interface will look. We expect that this section will be updated by ~~7/1/2016~~ 7/5/2016.**
 
