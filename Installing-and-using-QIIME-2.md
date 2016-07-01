@@ -59,11 +59,37 @@ qiime --plugins
 qiime diversity --help
 ```
 
-Next you should try to run a command that actually does some work. ``qiime diversity feature_table_to_pcoa`` is a good one to try.
+Now you're ready to run a command that actually does some work. The ``qiime diversity core_metrics`` *method* is a good one for this. 
 
 ```bash
-qiime diversity feature_table_to_pcoa --feature_table feature-table-frequency.qza --phylogeny phylogeny.qza --metric unweighted_unifrac --depth 50 --distance_matrix distance-matrix.qza --pcoa_results pcoa-results.qza
+qiime diversity core_metrics --table feature-table-frequency.qza --phylogeny phylogeny.qza --depth 100 --faith_pd_vector pd --observed_otus_vector obs-ots --unweighted_unifrac_distance_matrix uu-dm --weighted_unifrac_distance_matrix wu-dm --jaccard_distance_matrix j-dm --bray_curtis_distance_matrix bc-dm --unweighted_unifrac_pcoa_results uu-pc --weighted_unifrac_pcoa_results wu-pc --jaccard_pcoa_results j-pc --bray_curtis_pcoa_results bc-pc
 ```
+
+At this stage you'll have generated data as QIIME Zipped Archive (``.qza``) files. In this case, these include alpha diversity, beta diversity, and principal coordinates analysis data. 
+
+QIIME plugins also provide *visualizations* to help with interpretation of these data. We'll apply two visualizations here, and then learn how to interact with them directly. First, we'll install the Emperor QIIME plugin:
+
+```bash
+pip install https://github.com/biocore/emperor/archive/new-api.zip
+pip install https://github.com/ElDeveloper/q2-emperor/archive/master.zip
+```
+
+We'll then generate one alpha diversity visualization, and one beta diversity ordination visualization:
+
+```bash
+qiime diversity alpha_compare --alpha_diversity pd.qza --metadata-file q2-demo-sample-md.tsv --metadata-category SampleType --visualization pd-compare
+qiime emperor plot --pcoa uu-pc.qza --sample_metadata-file q2-demo-sample-md.tsv --visualization uu-emperor
+```
+
+Each of these will create a QIIME Zipped Visualization (``.qzv``) file. Different interfaces will provide support for interacting with these in their own ways, but on their own, these are simply zip files. They can be unzipped with graphical or command line zip tools (e.g., ``unzip``). After unzipping a ``.qzv`` file, the main entry point(s) into its results will be the ``data/index.*`` file(s). For example, on Mac OS X, you can run the following commands (though these may differ by operating system):
+
+```
+bash
+unzip uu-emperor.qzv
+open uu-emperor/data/index.html
+```
+
+*We'll soon be adding direct support through the command line interface for opening these results.*
 
 # q2d3: a prototype web/Jupyter interface
 
