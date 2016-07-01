@@ -92,7 +92,7 @@ open uu-emperor/data/index.html
 
 # q2d3: a prototype web/Jupyter interface
 
-**IMPORTANT: this section of the tutorial is temporarily broken as we transition from the q2d3 prototype interface to [qiime-studio](https://github.com/qiime2/qiime-studio) for our alpha release. These instructions will not work, but are being left here to give a general idea of how the interface will look. We expect that this section will be updated by 7/1/2016.**
+**IMPORTANT: this section of the tutorial is temporarily broken as we transition from the q2d3 prototype interface to [qiime-studio](https://github.com/qiime2/qiime-studio) for our alpha release. These instructions will not work, but are being left here to give a general idea of how the interface will look. We expect that this section will be updated by ~~7/1/2016~~ 7/5/2016.**
 
 Next we'll install and run q2d3, a prototype that illustrates how to use the QIIME 2 SDK to build a web-based interface. This is based on the earlier [q2d2](https://github.com/gregcaporaso/q2d2) prototype. As this is a prototype, you shouldn't rely on any of the code in this package.
 
