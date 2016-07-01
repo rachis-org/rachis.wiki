@@ -83,8 +83,7 @@ qiime emperor plot --pcoa uu-pc.qza --sample_metadata-file q2-demo-sample-md.tsv
 
 Each of these will create a QIIME Zipped Visualization (``.qzv``) file. Different interfaces will provide support for interacting with these in their own ways, but on their own, these are simply zip files. They can be unzipped with graphical or command line zip tools (e.g., ``unzip``). After unzipping a ``.qzv`` file, the main entry point(s) into its results will be the ``data/index.*`` file(s). For example, on Mac OS X, you can run the following commands (though these may differ by operating system):
 
-```
-bash
+```bash
 unzip uu-emperor.qzv
 open uu-emperor/data/index.html
 ```
