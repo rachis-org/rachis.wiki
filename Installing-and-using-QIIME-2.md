@@ -16,7 +16,7 @@ Next, download these demo ``.qza`` (QIIME zipped artifact) files to that directo
  * [`phylogeny.qza`](https://github.com/qiime2/q2-types/raw/master/q2_types/tests/data/phylogeny.qza)
  * [`q2-demo-sample-md.tsv`](https://dl.dropboxusercontent.com/u/2868868/q2-demo-sample-md.tsv)
 
-
+(with `wget`):
  ```bash
  wget https://github.com/qiime2/q2-types/raw/master/q2_types/tests/data/feature-table-frequency.qza
  wget https://github.com/qiime2/q2-types/raw/master/q2_types/tests/data/phylogeny.qza
