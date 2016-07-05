@@ -1,5 +1,5 @@
 ![](https://raw.githubusercontent.com/biocore/qiime/1.9.1/doc/images/qiime_logo_large.png)
 
-The QIIME 2 wiki is a temporary location for our documentation while we're in our alpha release stage. QIIME 2 will be changing rapidly over the next few months, so we don't yet recommend depending on this for important analysis. In the meantime, you should continue to use [QIIME 1](http://www.qiime.org) and [Qiita](http://qiita.microbio.me).
+The QIIME 2 wiki is a temporary location for our documentation while we're in our alpha release stage. QIIME 2 will be changing rapidly over the next few months, so we don't yet recommend depending on it for important analysis. In the meantime, you should continue to use [QIIME 1](http://www.qiime.org) and [Qiita](http://qiita.microbio.me).
 
 For updates on QIIME 2, you should [follow @qiime_ on twitter](https://twitter.com/qiime_). To learn about where we're going with QIIME 2, see @gregcaporaso's blog post, [*QIIME 2 will revolutionize microbiome bioinformatics*](http://americangut.org/qiime-2-will-revolutionize-microbiome-bioinformatics/), and  video, [q2d2: A public QIIME 2 prototype](https://www.youtube.com/watch?v=kllTtKWr5HQ). 
