@@ -14,7 +14,9 @@ Before starting to write a plugin, you should [install QIIME 2 and some plugins]
 
 ## Define functionality
 
-QIIME 2 users will access your functionality as *methods* and/or *visualizers*. A *method* is an operation that takes some combination of artifacts and parameters as input, and produces one or more artifacts as output. These output artifacts could subsequently be used as input to other QIIME 2 methods or visualizers. A *visualizer* is an operation that takes some combination of artifacts and parameters as input, and produces exactly one *visualization* as output. Output visualizations, by definition, cannot be used as input to other QIIME 2 methods or visualizers. Methods therefore can produce intermediate or terminal output in a QIIME pipeline, while visualizers can only create terminal output. 
+QIIME 2 users will access your functionality as QIIME 2 *methods* and/or *visualizers*. A *method* is an operation that takes some combination of artifacts and parameters as input, and produces one or more artifacts as output. These output artifacts could subsequently be used as input to other QIIME 2 methods or visualizers. A *visualizer* is an operation that takes some combination of artifacts and parameters as input, and produces exactly one *visualization* as output. Output visualizations, by definition, cannot be used as input to other QIIME 2 methods or visualizers. Methods therefore can produce intermediate or terminal output in a QIIME pipeline, while visualizers can only create terminal output. 
+
+This section will describe how to define Python 3 functions that can be converted to QIIME 2 *methods* or *visualizations*. These functions can be defined anywhere in your project (QIIME doesn't put restrictions on how your plugin package is structured). 
 
 ### Create a function that will be used as a method
 
@@ -24,11 +26,28 @@ As far as QIIME is concerned, it doesn't matter what happens inside this functio
 
 ### Create a function that will be used as a visualizer
 
-As noted above, a visualizer creates a visualization. A visualization is loosely defined: it is some file or file(s) containing terminal output, or output that cannot be used as an input to QIIME commands. This can be one or more graphics or tables, a textual description of data, etc. A visualizer will create one or more ``index.*`` files that provide the starting point for exploring a visualization, where different file extensions (e.g., ``.html``, ``.png``, ``.js``) may be preferred by different interfaces. 
+As noted above, a visualizer creates a visualization. A visualization is loosely defined: it is some file or file(s) containing terminal output, or output that cannot be used as an input to QIIME commands. This can be one or more graphics or tables, a textual description of data, etc. A visualizer will create one or more ``index.*`` files that provide the starting point for exploring a visualization. Different file extensions (e.g., ``.html``, ``.png``, ``.js``) may be preferred by different interfaces, but you're only required to define one. 
 
-Defining function that can be used as a QIIME 2 visualizer is very similar to defining one that can be used as a QIIME 2 method, with a few additional requirements. **First**, the first argument to this function must be ``output_dir``. This is the directory where all files needed for the visualization will be stored. This should be annotated with type ``str``. **Next**, at least one ``index.*`` file must be written to ``output_dir`` by the function. You can write whatever files you want to ``output_dir``, including to any subdirectories you create, but you should expect that your users will want to find those files through your index file. If your visualization does create many different files, including a ``index.html`` containing links to those files could be a good way to go. **Finally**, the function cannot return anything, as its return type should be annotated as ``None``. [``q2_diversity.alpha_compare``](https://github.com/qiime2/q2-diversity/blob/786c88eec79542d957992308896b588740ea8b57/q2_diversity/_alpha.py#L69) is a good example of a visualizer that creates several different files (figures and tables) that are linked and/or presented in an ``index.html`` file. 
+Defining a function that can be used as a QIIME 2 visualizer is very similar to defining one that can be used as a QIIME 2 method, with a few additional requirements. **First**, the first argument to this function must be ``output_dir``. This is the directory where all files needed for the visualization, including the index file(s), will be stored. This parameter should be annotated with type ``str``. **Next**, at least one ``index.*`` file must be written to ``output_dir`` by the function. You can write whatever files you want to ``output_dir``, including to any subdirectories you create, but you should expect that your users will want to find those files through your index file(s). If your visualization does create many different files, an ``index.html`` containing links to those files could is likely to be helpful. **Finally**, the function cannot return anything, as its return type should be annotated as ``None``. [``q2_diversity.alpha_compare``](https://github.com/qiime2/q2-diversity/blob/786c88eec79542d957992308896b588740ea8b57/q2_diversity/_alpha.py#L69) is a good example of a visualizer that creates several different files (figures and tables) that are linked and/or presented in an ``index.html`` file. 
 
 ## Instantiating a plugin
+
+The next step is to instantiate a QIIME 2 ``Plugin`` object. This might look like the following:
+
+```python
+from qiime.plugin import Plugin
+
+plugin = Plugin(
+    name='my-plugin',
+    version='0.0.1',
+    website='http://my-lab.my-university.edu/my-plugin',
+    package='my_plugin'
+)
+```
+
+This will provide QIIME with essential information about your ``Plugin``. The ``name`` parameter is the name that users will use to access your plugin from within different QIIME 2 interfaces. It should be a "command line friendly" name, so should not contain spaces (avoiding uppercase characters and using dashes instead of underscores are preferable but not required). ``version`` should be the version number of your package (the same that is used in its ``setup.py``), ``website`` should be the page where you'd like end users to refer for more information about your package, and ``package`` should be Python's name for the library (notice that here the ``-`` has been replaced with an ``_``, so it's a valid Python name). 
+
+This is done [in ``q2_diversity.plugin_setup`` here](https://github.com/qiime2/q2-diversity/blob/786c88eec79542d957992308896b588740ea8b57/q2_diversity/plugin_setup.py#L18), but this can happen anywhere in your project. 
 
 ## Registering functions
 
