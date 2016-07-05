@@ -1,6 +1,6 @@
 **Disclaimer:** *This wiki page is temporary documentation for QIIME 2 while we're in our pre-alpha-release development stage. These are primarily geared toward QIIME developers or users who are interested in experimenting with a pre-release version of QIIME 2. When we have our first official alpha release, these instructions will be available on the QIIME website, and will be much simpler. These instructions will currently will not work on Windows.*
 
-This document describes how to install the QIIME 2 framework, some QIIME 2 interfaces, and some QIIME 2 plugins. It then illustrates how to use the system to do a basic analysis on test data files using two different interfaces. To run this demo, you'll want to install [Miniconda](http://conda.pydata.org/miniconda.html) if you don't already have it installed (this isn't a hard requirement, but will simplify installing and using QIIME 2 if you're not an experienced Python developer). 
+This document describes how to install the QIIME 2 framework, some QIIME 2 interfaces, and some QIIME 2 plugins. It then illustrates how to use the system to do a basic analysis on test data files using two different interfaces. To run this demo, you'll need to install [Miniconda](http://conda.pydata.org/miniconda.html) if you don't already have it installed.
 
 # Create a working directory and download example QIIME 2 artifact files
 
@@ -11,11 +11,17 @@ mkdir qiime2-test
 cd qiime2-test
 ```
 
-Next, download these demo ``.qza`` (QIIME zipped artifact) files and Jupyter notebook config to that directory: 
+Next, download these demo ``.qza`` (QIIME zipped artifact) files to that directory:
  * [`feature-table-frequency.qza`](https://github.com/qiime2/q2-types/raw/master/q2_types/tests/data/feature-table-frequency.qza)
  * [`phylogeny.qza`](https://github.com/qiime2/q2-types/raw/master/q2_types/tests/data/phylogeny.qza)
  * [`q2-demo-sample-md.tsv`](https://dl.dropboxusercontent.com/u/2868868/q2-demo-sample-md.tsv)
- * [`jupyter_notebook_config.py`](https://github.com/qiime2/q2d3/raw/master/jupyter_notebook_config.py) (this file will not be necessary in the future)
+
+
+ ```bash
+ wget https://github.com/qiime2/q2-types/raw/master/q2_types/tests/data/feature-table-frequency.qza
+ wget https://github.com/qiime2/q2-types/raw/master/q2_types/tests/data/phylogeny.qza
+ wget https://dl.dropboxusercontent.com/u/2868868/q2-demo-sample-md.tsv
+ ```
 
 # Install QIIME 2 framework and command line interface
 
@@ -51,7 +57,7 @@ If you call ``qiime --help`` again, you'll see that you now have two new command
 qiime feature-table --help
 ```
 
-Install the ``q2-diversity`` plugin as well. You'll then have three plugins installed, as well as a couple more workflows.
+Install the ``q2-diversity`` plugin as well. You'll then have three plugins installed.
 
 ```bash
 pip install https://github.com/qiime2/q2-diversity/archive/master.zip
@@ -59,13 +65,13 @@ qiime --plugins
 qiime diversity --help
 ```
 
-Now you're ready to run a command that actually does some work. The ``qiime diversity core_metrics`` *method* is a good one for this. 
+Now you're ready to run a command that actually does some work. The ``qiime diversity core_metrics`` *method* is a good one for this.
 
 ```bash
 qiime diversity core_metrics --table feature-table-frequency.qza --phylogeny phylogeny.qza --depth 100 --faith_pd_vector pd --observed_otus_vector obs-ots --unweighted_unifrac_distance_matrix uu-dm --weighted_unifrac_distance_matrix wu-dm --jaccard_distance_matrix j-dm --bray_curtis_distance_matrix bc-dm --unweighted_unifrac_pcoa_results uu-pc --weighted_unifrac_pcoa_results wu-pc --jaccard_pcoa_results j-pc --bray_curtis_pcoa_results bc-pc
 ```
 
-At this stage you'll have generated data as QIIME Zipped Archive (``.qza``) files. In this case, these include alpha diversity, beta diversity, and principal coordinates analysis data. 
+At this stage you'll have generated data as QIIME Zipped Artifact (``.qza``) files. In this case, these include alpha diversity, beta diversity, and principal coordinates analysis data.
 
 QIIME plugins also provide *visualizations* to help with interpretation of these data. We'll apply two visualizations here, and then learn how to interact with them directly. First, we'll install the Emperor QIIME plugin:
 
@@ -90,42 +96,57 @@ open uu-emperor/data/index.html
 
 *We'll soon be adding direct support through the command line interface for opening these results.*
 
-# Install graphical user interface
+# Installing a graphical user interface (QIIME Studio)
 
-**IMPORTANT: this section of the tutorial is temporarily broken as we transition from the q2d3 prototype interface to [qiime-studio](https://github.com/qiime2/qiime-studio) for our alpha release. These instructions will not work, but are being left here to give a general idea of how the interface will look. We expect that this section will be updated by ~~7/1/2016~~ 7/5/2016.**
+**IMPORTANT: Currently installing QIIME Studio requires a source installation, soon after alpha we will provide a package distribution/installer which will greatly simplify this process.**
 
-Next we'll install and run q2d3, a prototype that illustrates how to use the QIIME 2 SDK to build a web-based interface. This is based on the earlier [q2d2](https://github.com/gregcaporaso/q2d2) prototype. As this is a prototype, you shouldn't rely on any of the code in this package.
+**This interface will require that your system has [`Node.js`](https://nodejs.org/en/). We currently require version 5 or better, you can find [installation instructions here](https://nodejs.org/en/download/current/).** (This will be unnecessary with the future installer.)
 
-First, install the interface:
-
-```bash
-pip install https://github.com/qiime2/q2d3/archive/master.zip
-```
-
-You should then be able to launch the server, which will open a new web browser:
+Once you have installed `Node.js >= 5` you will need to download and extract the interface's source:
 
 ```bash
-q2d3 serve
+wget https://github.com/qiime2/qiime-studio/archive/master.zip
+unzip master.zip && rm master.zip
 ```
 
-This will bring up a new web browser window that looks like the following:
+Next we need to install it (both as a Python package, and as a Node.js package):
 
-[[images/q2d3-1.png]]
+```bash
+cd qiime-studio-master
+pip install .
+npm install && npm run build
+```
 
-In the top pane, you'll see the installed plugins which each define their available workflows. Notice that these are the same plugins and workflows that are available through the command line interface above. In the bottom pane you'll see the artifacts that the system knows about. If you ran the full demo above, you should see four artifacts: the two that you downloaded, and the two that were created when you ran your command. (The artifact you downloaded above, ``feature-table-frequency.qza``, is referred to as ``table.qza`` in these illustrations.)
+Finally we will be able to launch the interface with:
 
-Choose the ``feature_table_to_pcoa`` workflow, which will open a new page that looks like the following:
+```bash
+npm start
+```
 
-[[images/q2d3-2.png]]
+**NOTE: You must be in `qiime2-test/qiime-studio-master` in order to run `npm start`.**
 
-On this page, you'll select your inputs and name your outputs. The inputs corresponding to QIIME artifacts (``feature_table`` and ``phylogeny`` here) will be populated with the available artifacts that are of the correct type. Fill in the remaining values as illustrated in the above screenshot, and then click ``Go!``. This will open a Jupyter Notebook that will allow you to run your analysis:
+This will bring up a new window that looks like the following:
 
-[[images/q2d3-3.png]]
+[[images/studio-1.png]]
 
-On this page, you can spend a minute reviewing the code that will be run and then selecting ``Cells > Run All``. This will execute all of the cells the the notebook, which in this case will compute a weighted UniFrac distance matrix, and then run principal coordinates analysis on that matrix.
+There are four sections to this interface. At the top you are able to select the directory in which you want to work. By default it starts in your home directory, but we want to change it to our current `qiime2-test` directory. To do so click the `Chnage Directory` button and navigate to that directory.
 
-After this completes, you can navigate back to the previous tab in your web browser. *After refreshing the page* you'll notice that you now have two new artifacts resulting from running that workflow:
+The next component of this interface are the available plugins. Clicking on a plugin reveals the available methods and visualizers. Notice that these are the same plugins and methods/visualizers that are available through the command line interface above.
 
-[[images/q2d3-4.png]]
+In middle we have the job pane. You can choose between `Active Jobs`, `Finished Jobs`, and `Failed Jobs`. As we have not run anything yet, each tab is currently empty.
 
-You should spend a few minutes experimenting with other workflows. When you're done, you can stop the server by returning to your command terminal and entering control-C.
+Finally in the bottom pane you'll see the artifacts and visualizations in the current directory.
+
+Once you have changed directories you should see 12 artifacts and 2 visualizations (if you ran the above tutorial). Choose the ``Rarefaction`` method from the `feature-table` plugin, which will change the pge to look like the following:
+
+[[images/studio-2.png]]
+
+On this page, you'll select your inputs and name your outputs. The inputs corresponding to QIIME artifacts (``Input Artifact: table`` on this method) will be populated with the available artifacts that are of the correct type. Fill in the remaining values as illustrated in the above screenshot, and then click ``Go!``. This starts a job which will show in the ``Active Jobs`` tab until it completes where it will appear in the ``Finished Jobs`` (or ``Failed Jobs`` if something went wrong).
+
+[[images/studio-3.png]]
+
+You can select a job by clicking on it, bringing up a new window describing further details:
+
+[[images/studio-4.png]]
+
+You should spend a few minutes experimenting with other plugins. When you're done, you can stop the interface by returning to your command terminal and entering ctrl-c.
