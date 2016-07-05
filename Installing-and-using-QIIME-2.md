@@ -71,7 +71,7 @@ QIIME plugins also provide *visualizations* to help with interpretation of these
 
 ```bash
 pip install https://github.com/biocore/emperor/archive/new-api.zip
-pip install https://github.com/ElDeveloper/q2-emperor/archive/master.zip
+pip install https://github.com/qiime2/q2-emperor/archive/master.zip
 ```
 
 We'll then generate one alpha diversity visualization, and one beta diversity ordination visualization:
