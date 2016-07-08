@@ -25,10 +25,10 @@ Next, download these demo ``.qza`` (QIIME zipped artifact) files to that directo
 
 # Install QIIME 2 framework and command line interface
 
-First we'll install ``qiime``, which is the QIIME 2 framework, and ``q2cli``, which is the QIIME 2 command line interface, in a new Python 3 conda environment. Since there are not official releases of these packages yet, you can install the development versions as follows. *(The `setuptools` specification seems to be required due to an issue described [here](https://github.com/pypa/setuptools/issues/523).)*
+First we'll install ``qiime``, which is the QIIME 2 framework, and ``q2cli``, which is the QIIME 2 command line interface, in a new Python 3 conda environment. Since there are not official releases of these packages yet, you can install the development versions as follows.
 
 ```bash
-conda create -n q2test python=3.5 jupyter scikit-bio 'setuptools<20.5.0' -c biocore
+conda create -n q2test python=3.5 jupyter scikit-bio -c biocore
 source activate q2test
 # install qiime and q2cli
 pip install https://github.com/qiime2/qiime2/archive/master.zip https://github.com/qiime2/q2cli/archive/master.zip
