@@ -34,19 +34,18 @@ source activate q2test
 pip install https://github.com/qiime2/qiime2/archive/master.zip https://github.com/qiime2/q2cli/archive/master.zip
 ```
 
-You can now run ``qiime --help`` to see the available commands. You can discover what plugins you currently have installed with ``qiime --plugins``.
+You can now run ``qiime --help`` to see the available commands. You can discover what plugins you currently have installed, as well as other information about qiime installation, by running ``qiime info``.
 
 ```bash
 qiime --help
-qiime --plugins
-qiime --version
+qiime info
 ```
 
-There's not much to do without some plugins, so install the ``q2-types`` and ``q2-feature-table`` plugins and execute the ``qiime --plugins`` command again.
+There's not much to do without some plugins, so install the ``q2-types`` and ``q2-feature-table`` plugins and execute the ``qiime info`` command again.
 
 ```bash
 pip install https://github.com/qiime2/q2-types/archive/master.zip https://github.com/qiime2/q2-feature-table/archive/master.zip
-qiime --plugins
+qiime info
 ```
 
 All installed plugins will be listed here, so you should now see that you have two plugins installed.
@@ -61,19 +60,19 @@ Install the ``q2-diversity`` plugin as well. You'll then have three plugins inst
 
 ```bash
 pip install https://github.com/qiime2/q2-diversity/archive/master.zip
-qiime --plugins
+qiime info
 qiime diversity --help
 ```
 
-Now you're ready to run a command that actually does some work. The ``qiime diversity core_metrics`` *method* is a good one for this.
+Now you're ready to run a command that actually does some work. The ``qiime diversity core_metrics`` *Method* is a good one for this. This takes a feature table (a BIOM table, in QIIME 1 terminology), a phylogenetic tree, and a rarefaction depth as input. It will rarify the feature table to the requested rarefaction depth, then compute two alpha diversity metrics (Faith's PD and observed OTUs), four beta diversity metrics (Jaccard, Bray-Curtis, unweighted UniFrac, and weighted UniFrac), and then run principal coordinate analysis (PCoA) on resulting beta diversity distance metrics.
 
 ```bash
 qiime diversity core_metrics --table feature-table-frequency.qza --phylogeny phylogeny.qza --depth 100 --faith_pd_vector pd --observed_otus_vector obs-ots --unweighted_unifrac_distance_matrix uu-dm --weighted_unifrac_distance_matrix wu-dm --jaccard_distance_matrix j-dm --bray_curtis_distance_matrix bc-dm --unweighted_unifrac_pcoa_results uu-pc --weighted_unifrac_pcoa_results wu-pc --jaccard_pcoa_results j-pc --bray_curtis_pcoa_results bc-pc
 ```
 
-At this stage you'll have generated data as QIIME Zipped Artifact (``.qza``) files. In this case, these include alpha diversity, beta diversity, and principal coordinates analysis data.
+At this stage you'll have generated data as QIIME Zipped Artifact (``.qza``) files.
 
-QIIME plugins also provide *visualizations* to help with interpretation of these data. We'll apply two visualizations here, and then learn how to interact with them directly. First, we'll install the Emperor QIIME plugin:
+QIIME plugins also provide *Visualizers* to help with interpretation of these data. We'll apply two visualizers here, and then learn how to interact with them directly. First, we'll install the [Emperor](http://biocore.github.io/emperor/) QIIME plugin:
 
 ```bash
 pip install https://github.com/biocore/emperor/archive/new-api.zip
@@ -87,14 +86,12 @@ qiime diversity alpha_compare --alpha_diversity pd.qza --metadata-file q2-demo-s
 qiime emperor plot --pcoa uu-pc.qza --sample_metadata-file q2-demo-sample-md.tsv --visualization uu-emperor
 ```
 
-Each of these will create a QIIME Zipped Visualization (``.qzv``) file. Different interfaces will provide support for interacting with these in their own ways, but on their own, these are simply zip files. They can be unzipped with graphical or command line zip tools (e.g., ``unzip``). After unzipping a ``.qzv`` file, the main entry point(s) into its results will be the ``data/index.*`` file(s). For example, on Mac OS X, you can run the following commands (though these may differ by operating system):
+Each of these will create a QIIME Zipped Visualization (``.qzv``) file. Different interfaces will provide support for interacting with these in their own ways, but on their own, these are simply zip files. They can be unzipped with graphical or command line zip tools (e.g., ``unzip``). You can view these using the command line interface as follows:
 
 ```bash
-unzip uu-emperor.qzv
-open uu-emperor/data/index.html
+qiime tools view uu-emperor.qzv
+qiime tools view pd-compare.qzv
 ```
-
-*We'll soon be adding direct support through the command line interface for opening these results.*
 
 # Installing a graphical user interface (QIIME Studio)
 
