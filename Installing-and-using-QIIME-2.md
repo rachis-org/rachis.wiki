@@ -93,57 +93,6 @@ qiime tools view uu-emperor.qzv
 qiime tools view pd-compare.qzv
 ```
 
-# Installing a graphical user interface (QIIME Studio)
+# Working with other QIIME 2 interfaces
 
-**IMPORTANT: Currently installing QIIME Studio requires a source installation, soon after alpha we will provide a package distribution/installer which will greatly simplify this process.**
-
-**This interface will require that your system has [`Node.js`](https://nodejs.org/en/). We currently require version 5 or better, you can find [installation instructions here](https://nodejs.org/en/download/current/).** (This will be unnecessary with the future installer.)
-
-Once you have installed `Node.js >= 5` you will need to download and extract the interface's source:
-
-```bash
-wget https://github.com/qiime2/qiime-studio/archive/master.zip
-unzip master.zip && rm master.zip
-```
-
-Next we need to install it (both as a Python package, and as a Node.js package):
-
-```bash
-cd qiime-studio-master
-pip install .
-npm install && npm run build
-```
-
-Finally we will be able to launch the interface with:
-
-```bash
-npm start
-```
-
-**NOTE: You must be in `qiime2-test/qiime-studio-master` in order to run `npm start`.**
-
-This will bring up a new window that looks like the following:
-
-[[images/studio-1.png]]
-
-There are four sections to this interface. At the top you are able to select the directory in which you want to work. By default it starts in your home directory, but we want to change it to our current `qiime2-test` directory. To do so click the `Chnage Directory` button and navigate to that directory.
-
-The next component of this interface are the available plugins. Clicking on a plugin reveals the available methods and visualizers. Notice that these are the same plugins and methods/visualizers that are available through the command line interface above.
-
-In middle we have the job pane. You can choose between `Active Jobs`, `Finished Jobs`, and `Failed Jobs`. As we have not run anything yet, each tab is currently empty.
-
-Finally in the bottom pane you'll see the artifacts and visualizations in the current directory.
-
-Once you have changed directories you should see 12 artifacts and 2 visualizations (if you ran the above tutorial). Choose the ``Rarefaction`` method from the `feature-table` plugin, which will change the pge to look like the following:
-
-[[images/studio-2.png]]
-
-On this page, you'll select your inputs and name your outputs. The inputs corresponding to QIIME artifacts (``Input Artifact: table`` on this method) will be populated with the available artifacts that are of the correct type. Fill in the remaining values as illustrated in the above screenshot, and then click ``Go!``. This starts a job which will show in the ``Active Jobs`` tab until it completes where it will appear in the ``Finished Jobs`` (or ``Failed Jobs`` if something went wrong).
-
-[[images/studio-3.png]]
-
-You can select a job by clicking on it, bringing up a new window describing further details:
-
-[[images/studio-4.png]]
-
-You should spend a few minutes experimenting with other plugins. When you're done, you can stop the interface by returning to your command terminal and entering ctrl-c.
+As a next step in exploring QIIME 2, you should work with other interfaces. In the same way that QIIME 2 plugins can be added or removed to change the functionality of QIIME, you can also change interfaces. In this tutorial we explored the command line interface, but unlike QIIME 1, the command line is only one possible interface for QIIME 2. You can next explore [[QIIME-studio|QIIME studio]], the first graphical user interface for QIIME 2, and the [[Artifact- API|Artifact API]], an *Application Programmer Interface* that is optimized for users working in [Jupyter Notebooks](http://jupyter.org).
