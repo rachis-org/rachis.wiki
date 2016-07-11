@@ -1,3 +1,25 @@
-The QIIME 2 wiki is a temporary location for our documentation while we're in our alpha release stage. QIIME 2 will be changing rapidly over the next few months, so we don't yet recommend depending on it for important analysis. In the meantime, you should continue to use [QIIME 1](http://www.qiime.org) and [Qiita](http://qiita.microbio.me).
+![](https://raw.githubusercontent.com/biocore/qiime/1.9.1/doc/images/qiime_logo_large.png)
 
-For updates on QIIME 2, you should [follow @qiime_ on twitter](https://twitter.com/qiime_). To learn about where we're going with QIIME 2, see @gregcaporaso's blog post, [*QIIME 2 will revolutionize microbiome bioinformatics*](http://americangut.org/qiime-2-will-revolutionize-microbiome-bioinformatics/), and  video, [q2d2: A public QIIME 2 prototype](https://www.youtube.com/watch?v=kllTtKWr5HQ).
+The QIIME 2 alpha release is scheduled for 7/15/2016, timed with @gregcaporaso's talk at SciPy 2016. The documentation on this site refers to the alpha release, so may not be completely correct until then.
+
+# Using QIIME 2
+
+QIIME 2 is ready for experimental use while it's in its alpha release stage. **It currently has limited microbiome analysis functionality** as we have focused our initial efforts on building the underlying framework. New functionality will regularly become available through QIIME 2 plugins. You can browse the available plugins on the [QIIME 2 Anaconda channel](https://anaconda.org/qiime2). Until the QIIME 2 microbiome analysis functionality has expanded, we recommend that you continue to use [QIIME 1](http://www.qiime.org) and [Qiita](http://qiita.microbio.me) for your microbiome analyses, as these will provide you with complete analysis solutions.
+
+If you'd like to begin experimenting with QIIME 2, you should read [[Installing-and-using-QIIME-2]] which will show you how to install QIIME 2 and some plugins, and use it with q2cli (our command line interface) and QIIME Studio (our graphical user interface).
+
+If there is specific functionality you'd like to see in QIIME 2, please post to the [QIIME 2 issue tracker](https://github.com/qiime2/qiime2/issues).
+
+# Programming with QIIME 2
+
+A key design goal of QIIME 2 is to enable third-party developers to create new plugins and new interfaces for QIIME.
+
+Plugins provide a way for microbiome bioinformatics developers to make their tools accessible to end users in their QIIME environment. A plugin will enable access to its functionality through any of QIIME's interfaces, including QIIME Studio. If you're interested in developing a QIIME 2 plugin, you should begin with [[Creating-a-QIIME-2-plugin]].
+
+Interfaces provide a way for software engineers to build custom interfaces around QIIME, which can include embedding QIIME as a component in other systems (e.g., cloud-based bioinformatics platforms). We have not yet developed our interface developer documentation, but two examples are currently available: [q2cli](https://github.com/qiime2/q2cli) and [QIIME Studio](https://github.com/qiime2/qiime-studio). q2cli is a simpler starting point. We will have detailed interface developer documentation available soon.
+
+**While QIIME 2 is in its alpha release stage, backward incompatible interface changes that impact plugins and interfaces can and will occur.** We will make every effort to minimize these, and we will always document these in the QIIME 2 ChangeLog.
+
+# Getting updates
+
+For updates on QIIME 2, you should [follow @qiime_ on twitter](https://twitter.com/qiime_). To learn about where we're going with QIIME 2, see @gregcaporaso's blog post, [*QIIME 2 will revolutionize microbiome bioinformatics*](http://americangut.org/qiime-2-will-revolutionize-microbiome-bioinformatics/). *@gregcaporaso's SciPy presentation (scheduled for 7/15/12016) on the alpha release of QIIME 2 will be posted here when it is available on YouTube.*
