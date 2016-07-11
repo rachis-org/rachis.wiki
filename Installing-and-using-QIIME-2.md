@@ -67,7 +67,7 @@ qiime diversity --help
 Now you're ready to run a command that actually does some work. The ``qiime diversity core_metrics`` *Method* is a good one for this. This takes a feature table (a BIOM table, in QIIME 1 terminology), a phylogenetic tree, and a rarefaction depth as input. It will rarify the feature table to the requested rarefaction depth, then compute two alpha diversity metrics (Faith's PD and observed OTUs), four beta diversity metrics (Jaccard, Bray-Curtis, unweighted UniFrac, and weighted UniFrac), and then run principal coordinate analysis (PCoA) on resulting beta diversity distance metrics.
 
 ```bash
-qiime diversity core_metrics --table feature-table-frequency.qza --phylogeny phylogeny.qza --depth 100 --faith_pd_vector pd --observed_otus_vector obs-ots --unweighted_unifrac_distance_matrix uu-dm --weighted_unifrac_distance_matrix wu-dm --jaccard_distance_matrix j-dm --bray_curtis_distance_matrix bc-dm --unweighted_unifrac_pcoa_results uu-pc --weighted_unifrac_pcoa_results wu-pc --jaccard_pcoa_results j-pc --bray_curtis_pcoa_results bc-pc
+qiime diversity core_metrics --table feature-table-frequency.qza --phylogeny phylogeny.qza --counts-per-sample 100 --faith-pd-vector pd --observed-otus-vector obs-ots --unweighted-unifrac-distance-matrix uu-dm --weighted-unifrac-distance-matrix wu-dm --jaccard-distance-matrix j-dm --bray-curtis-distance-matrix bc-dm --unweighted-unifrac-pcoa-results uu-pc --weighted-unifrac-pcoa-results wu-pc --jaccard-pcoa-results j-pc --bray-curtis-pcoa-results bc-pc
 ```
 
 At this stage you'll have generated data as QIIME Zipped Artifact (``.qza``) files.
@@ -82,8 +82,8 @@ pip install https://github.com/qiime2/q2-emperor/archive/master.zip
 We'll then generate one alpha diversity visualization, and one beta diversity ordination visualization:
 
 ```bash
-qiime diversity alpha_compare --alpha_diversity pd.qza --metadata-file q2-demo-sample-md.tsv --metadata-category SampleType --visualization pd-compare
-qiime emperor plot --pcoa uu-pc.qza --sample_metadata-file q2-demo-sample-md.tsv --visualization uu-emperor
+qiime diversity alpha_compare --alpha-diversity pd.qza --metadata-file q2-demo-sample-md.tsv --metadata-category SampleType --visualization pd-compare
+qiime emperor plot --pcoa uu-pc.qza --sample-metadata-file q2-demo-sample-md.tsv --visualization uu-emperor
 ```
 
 Each of these will create a QIIME Zipped Visualization (``.qzv``) file. Different interfaces will provide support for interacting with these in their own ways, but on their own, these are simply zip files. They can be unzipped with graphical or command line zip tools (e.g., ``unzip``). You can view these using the command line interface as follows:
