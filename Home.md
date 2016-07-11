@@ -6,7 +6,7 @@ The QIIME 2 alpha release is scheduled for 7/15/2016, timed with @gregcaporaso's
 
 QIIME 2 is ready for experimental use while it's in its alpha release stage. **It currently has limited microbiome analysis functionality** as we have focused our initial efforts on building the underlying framework. New functionality will regularly become available through QIIME 2 plugins. You can browse the available plugins on the [QIIME 2 Anaconda channel](https://anaconda.org/qiime2). Until the QIIME 2 microbiome analysis functionality has expanded, we recommend that you continue to use [QIIME 1](http://www.qiime.org) and [Qiita](http://qiita.microbio.me) for your microbiome analyses, as these will provide you with complete analysis solutions.
 
-If you'd like to begin experimenting with QIIME 2, you should read [[Installing-and-using-QIIME-2]] which will show you how to install QIIME 2 and some plugins, and use it with q2cli (our command line interface) and QIIME Studio (our graphical user interface).
+**Quickstart**: If you'd like to begin experimenting with QIIME 2, you should read [[Installing-and-using-QIIME-2]] which will show you how to install QIIME 2 and some plugins, and use it with q2cli (our command line interface) and QIIME Studio (our graphical user interface).
 
 If there is specific functionality you'd like to see in QIIME 2, please post to the [QIIME 2 issue tracker](https://github.com/qiime2/qiime2/issues).
 

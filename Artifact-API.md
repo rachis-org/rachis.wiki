@@ -10,9 +10,7 @@ Then, open a Python interpreter such as IPython and enter the following command.
 
 ```python
 >>> from qiime.plugin import feature_table
----------------------------------------------------------------------------
-DistributionNotFound                      Traceback (most recent call last)
-...
+DistributionNotFound...
 >>> exit
 ```
 
@@ -52,7 +50,7 @@ New.CleanUp.ReferenceOTU7	0.0	0.0	0.0	0.0	0.0
 
 (We'll be adding support for viewing feature tables as ``pandas.DataFrame`` objects soon - you can track progress on this [here](https://github.com/qiime2/q2-types/issues/12).)
 
-The ``rarefied_table`` artifact can be passed to methods of other QIIME 2 plugins. Here we'll compute the *Observed OTUs* metric using the ``q2-diversity`` plugin. The resulting ``Artifact`` will be of ``AlphaDiversity``, and we can access a ``pd.Series`` as a view of this ``Artifact``.
+The ``rarefied_table`` artifact can be passed to methods of other QIIME 2 plugins. Here we'll compute the *Observed OTUs* metric using the ``q2-diversity`` plugin. The resulting ``Artifact`` will be of type ``AlphaDiversity``, and we can access a ``pd.Series`` as a view of this ``Artifact``.
 
 ```python
 >>> from qiime.plugin import diversity
@@ -68,6 +66,7 @@ K3.V           54
 K3.K           31
 K3.B           46
 ...
+Name: observed_otus, dtype: int64
 ```
 
 Finally, we can save our ``Artifact``s and exit the interpreter as follows:
@@ -78,7 +77,7 @@ Finally, we can save our ``Artifact``s and exit the interpreter as follows:
 >>> exit
 ```
 
-One powerful feature of QIIME 2 is that you can combine interfaces. For example, you could develop a Python script that automatically processes files for you to generate result as we just did, and then perform analysis of those files using the command line interface or [[QIIME-Studio]]. For example, you could now continue your analysis and view some results on the command line as follows:
+One powerful feature of QIIME 2 is that you can combine interfaces. For example, you could develop a Python script that automatically processes files for you to generate results as we just did, and then perform analysis of those files using the command line interface or [[QIIME-Studio]]. For example, you could now continue your analysis and view some results on the command line as follows:
 
 ```bash
 qiime diversity alpha_compare --alpha-diversity oo.qza --metadata-file q2-demo-sample-md.tsv --metadata-category Subject --visualization oo-compare
