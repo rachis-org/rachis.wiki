@@ -1,4 +1,4 @@
-QIIME Studio is a graphical user interface for QIIME 2. This document will show you how to install and use QIIME Studio, and is intended to be run after you've run [[Installing-and-using-QIIME-2]]. The examples presented here assume that you already have QIIME and some plugins installed, and rely on the QIIME Artifacts you downloaded and generated in that tutorial. 
+QIIME Studio is a graphical user interface for QIIME 2. This document will show you how to install and use QIIME Studio, and is intended to be run after you've run [[Installing-and-using-QIIME-2]]. The examples presented here assume that you already have QIIME and some plugins installed, and rely on the QIIME Artifacts you downloaded and generated in that tutorial.
 
 **IMPORTANT: Currently installing QIIME Studio requires a source installation, soon after alpha we will provide a package distribution/installer which will greatly simplify this process.**
 
@@ -31,7 +31,7 @@ This will bring up a new window that looks like the following:
 
 [[images/studio-1.png]]
 
-There are four sections to this interface. At the top you are able to select the directory in which you want to work. By default it starts in your home directory, but we want to change it to our current `qiime2-test` directory. To do so click the `Chnage Directory` button and navigate to that directory.
+There are four sections to this interface. At the top you are able to select the directory in which you want to work. By default it starts in your home directory, but we want to change it to our current `qiime2-test` directory. To do so click the `Change Directory` button and navigate to that directory.
 
 The next component of this interface are the available plugins. Clicking on a plugin reveals the available methods and visualizers. Notice that these are the same plugins and methods/visualizers that are available through the command line interface above.
 
@@ -39,7 +39,7 @@ In middle we have the job pane. You can choose between `Active Jobs`, `Finished 
 
 Finally in the bottom pane you'll see the artifacts and visualizations in the current directory.
 
-Once you have changed directories you should see 12 artifacts and 2 visualizations (if you ran the above tutorial). Choose the ``Rarefaction`` method from the `feature-table` plugin, which will change the pge to look like the following:
+Once you have changed directories you should see 12 artifacts and 2 visualizations (if you ran the above tutorial). Choose the ``Rarefaction`` method from the `feature-table` plugin, which will change the page to look like the following:
 
 [[images/studio-2.png]]
 
