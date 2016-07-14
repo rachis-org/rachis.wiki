@@ -7,8 +7,8 @@ QIIME Studio is a graphical user interface for QIIME 2. This document will show 
 Once you have installed `Node.js >= 5` you will need to download and extract the interface's source:
 
 ```bash
-curl -O https://github.com/qiime2/qiime-studio/archive/master.zip
-unzip master.zip && rm master.zip
+curl https://codeload.github.com/qiime2/qiime-studio/zip/master -o qiime-studio-master.zip
+unzip qiime-studio-master.zip && rm qiime-studio-master.zip
 ```
 
 Next we need to install it (both as a Python package, and as a Node.js package):
