@@ -2,7 +2,7 @@ QIIME Studio is a graphical user interface for QIIME 2. This document will show 
 
 **IMPORTANT: Currently installing QIIME Studio requires a source installation, soon after alpha we will provide a package distribution/installer which will greatly simplify this process.**
 
-**This interface will require that your system has [`Node.js`](https://nodejs.org/en/). We currently require version 5 or better, you can find [installation instructions here](https://nodejs.org/en/download/current/).** (This will be unnecessary with the future installer.)
+**This interface will require that your system has [`Node.js`](https://nodejs.org/en/). We currently require version 5 or later, you can find [installation instructions here](https://nodejs.org/en/download/current/).** (This will be unnecessary with the future installer.)
 
 Once you have installed `Node.js >= 5` you will need to download and extract the interface's source:
 
