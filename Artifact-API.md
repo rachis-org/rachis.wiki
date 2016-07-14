@@ -9,7 +9,7 @@ pip uninstall q2-feature-table
 Then, open a Python interpreter such as IPython and enter the following command. You should get an error telling you that the plugin you're trying to access is not available. Leave the interpreter by typing ``exit``.
 
 ```python
->>> from qiime.plugin import feature_table
+>>> from qiime.plugins import feature_table
 DistributionNotFound...
 >>> exit
 ```
@@ -23,7 +23,7 @@ pip install https://github.com/qiime2/q2-feature-table/archive/master.zip
 Open your interpreter, and you should now be able to import this plugin:
 
 ```python
->>> from qiime.plugin import feature_table
+>>> from qiime.plugins import feature_table
 ```
 
 We'll now explore some of the same methods and visualizers, but this time in the interpreter. First, we'll load a QIIME 2 ``Artifact``, in this case a feature table. We'll then pass that to the ``q2-feature-table`` plugin's ``rarefy`` method, which will return a new Artifact.
