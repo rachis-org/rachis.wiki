@@ -16,11 +16,11 @@ Next, download these demo ``.qza`` (QIIME zipped artifact) files to that directo
  * [`phylogeny.qza`](https://github.com/qiime2/q2-types/raw/master/q2_types/tests/data/phylogeny.qza)
  * [`q2-demo-sample-md.tsv`](https://dl.dropboxusercontent.com/u/2868868/q2-demo-sample-md.tsv)
 
-(with `wget`):
+(with `curl`):
  ```bash
- wget https://github.com/qiime2/q2-types/raw/master/q2_types/tests/data/feature-table-frequency.qza
- wget https://github.com/qiime2/q2-types/raw/master/q2_types/tests/data/phylogeny.qza
- wget https://dl.dropboxusercontent.com/u/2868868/q2-demo-sample-md.tsv
+curl -O https://github.com/qiime2/q2-types/raw/master/q2_types/tests/data/feature-table-frequency.qza
+curl -O https://github.com/qiime2/q2-types/raw/master/q2_types/tests/data/phylogeny.qza
+curl -O https://dl.dropboxusercontent.com/u/2868868/q2-demo-sample-md.tsv
  ```
 
 # Install QIIME 2 framework and command line interface
