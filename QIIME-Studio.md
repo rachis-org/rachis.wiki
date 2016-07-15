@@ -14,7 +14,7 @@ unzip qiime-studio-master.zip && rm qiime-studio-master.zip
 Next we need to install it (both as a Python package, and as a Node.js package):
 
 ```bash
-cd qiime-studio-master
+cd qiime-studio-0.0.1
 pip install .
 npm install && npm run build
 ```
