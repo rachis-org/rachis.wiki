@@ -25,7 +25,7 @@ Finally we will be able to launch the interface with:
 npm start
 ```
 
-**NOTE: You must be in `qiime2-test/qiime-studio-master` in order to run `npm start`.**
+**NOTE: You must be in `qiime2-test/qiime-studio-0.0.1` in order to run `npm start`.**
 
 This will bring up a new window that looks like the following:
 
@@ -33,17 +33,17 @@ This will bring up a new window that looks like the following:
 
 There are four sections to this interface. At the top you are able to select the directory in which you want to work. By default it starts in your home directory, but we want to change it to our current `qiime2-test` directory. To do so click the `Change Directory` button and navigate to that directory.
 
-The next component of this interface are the available plugins. Clicking on a plugin reveals the available methods and visualizers. Notice that these are the same plugins and methods/visualizers that are available through the command line interface above.
+The next component of this interface are the available plugins. Clicking on a plugin reveals the available methods and visualizers. Notice that these are the same plugins and methods/visualizers that are available through the command line interface.
 
-In middle we have the job pane. You can choose between `Active Jobs`, `Finished Jobs`, and `Failed Jobs`. As we have not run anything yet, each tab is currently empty.
+In the middle of the interface we have the job pane. You can choose between `Active Jobs`, `Finished Jobs`, and `Failed Jobs`. As we have not run anything yet, each tab is currently empty.
 
 Finally in the bottom pane you'll see the artifacts and visualizations in the current directory.
 
-Once you have changed directories you should see 12 artifacts and 2 visualizations (if you ran the above tutorial). Choose the ``Rarefaction`` method from the `feature-table` plugin, which will change the page to look like the following:
+Once you have changed directories you should see 12 artifacts and 2 visualizations. Choose the ``Rarefy table`` method from the `feature-table` plugin, which will change the page to look like the following:
 
 [[images/studio-2.png]]
 
-On this page, you'll select your inputs and name your outputs. The inputs corresponding to QIIME artifacts (``Input Artifact: table`` on this method) will be populated with the available artifacts that are of the correct type. Fill in the remaining values as illustrated in the above screenshot, and then click ``Go!``. This starts a job which will show in the ``Active Jobs`` tab until it completes where it will appear in the ``Finished Jobs`` (or ``Failed Jobs`` if something went wrong).
+On this page, you'll select your inputs and name your outputs. The inputs corresponding to QIIME artifacts (``Input Artifact: table`` on this method) will be populated with the available artifacts that are of the correct type. Fill in a rarefaction depth (`counts_per_sample`) of 100, name the output file `ft_100`, and click ``Go!``. This starts a job which will show in the ``Active Jobs`` tab until it completes where it will appear in the ``Finished Jobs`` (or ``Failed Jobs`` if something went wrong).
 
 [[images/studio-3.png]]
 
@@ -51,4 +51,4 @@ You can select a job by clicking on it, bringing up a new window describing furt
 
 [[images/studio-4.png]]
 
-You should spend a few minutes experimenting with other plugins. When you're done, you can stop the interface by returning to your command terminal and entering ctrl-c.
+You should spend a few minutes experimenting with other plugins.
