@@ -8,11 +8,13 @@ QIIME 2 defines semantic types to help users avoid using functionality incorrect
 
 # Known semantic types
 
+The following semantic types are defined by, and importable from, the [`q2-types`](https://github.com/qiime2/q2-types) plugin. It is also possible to define semantic types in any plugin, so the available semantic types are not limited to those defined in `q2-types`. Instructions will be added soon for how to accomplish this.
+
 ``FeatureTable[Frequency]``: A feature table (e.g., samples by OTUs) where each value indicates the frequency of an OTU in the corresponding sample expressed as raw counts.
 
 ``FeatureTable[RelativeFrequency]``: A feature table (e.g., samples by OTUs) where each value indicates the relative abundance of an OTU in the corresponding sample such that the values for each sample will sum to 1.0.
 
-``FeatureTable[PresenceAbsence]``: a feature table (e.g., samples by OTUs) where each value indicates where an OTU is present or absent in the corresponding sample.
+``FeatureTable[PresenceAbsence]``: a feature table (e.g., samples by OTUs) where each value indicates whether an OTU is present or absent in the corresponding sample.
 
 ``Phylogeny``: A phylogenetic tree.
 
