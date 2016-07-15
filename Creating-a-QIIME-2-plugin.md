@@ -1,4 +1,4 @@
-*This document is a work in progress. A complete draft will be available in time for the alpha release (scheduled for 7/15/2016). This document may be incomplete and/or incorrect until this note is removed, so we recommend waiting until after the alpha release before trying to create a QIIME 2 plugin.*
+*This document is a work in progress, and serves as basic instructions for creating a QIIME 2 plugin. The draft will be completed during our alpha release phase.*
 
 Creating a QIIME 2 plugin allows you to provide microbiome analysis functionality to QIIME 2 users. A plugin can be a standalone software project, or you can make a few small additions to your existing software project to make it a QIIME 2 plugin. Creating a single QIIME 2 plugin will make your functionality accessible through any QIIME 2 interface, including [[QIIME-Studio]] (a graphical user interface), [q2cli](https://github.com/qiime2/q2cli) (a QIIME 2 command line interface), and the [[Artifact-API]] (ideal for interactive use, for example in [Jupyter Notebooks](http://jupyter.org)).
 
@@ -29,14 +29,14 @@ This section will describe how to define Python 3 functions that can be converte
 
 ### Create a function that will be registered as a ``Method``
 
-A function that can be registered as a ``Method`` will have a Python 3 API, and the inputs and outputs for that function will be annotated with their data types using [mypy syntax](http://mypy-lang.org/) (mypy annotation does not impact functionality though the syntax is new to Python 3, so these can be added to existing functions in your Python 3 software project). An example is [``q2_diversity.beta_phylogenetic``](https://github.com/qiime2/q2-diversity/blob/786c88eec79542d957992308896b588740ea8b57/q2_diversity/_beta.py#L28), which takes a ``biom.Table``, an ``skbio.TreeNode`` and a ``str`` as input, and produces an ``skbio.DistanceMatrix`` as output. The signature for this function is:
+A function that can be registered as a ``Method`` will have a Python 3 API, and the inputs and outputs for that function will be annotated with their data types using [mypy syntax](http://mypy-lang.org/) (mypy annotation does not impact functionality though the syntax is new to Python 3, so these can be added to existing functions in your Python 3 software project). An example is [``q2_diversity.beta_phylogenetic``](https://github.com/qiime2/q2-diversity/blob/0.0.1/q2_diversity/_beta.py#L28), which takes a ``biom.Table``, an ``skbio.TreeNode`` and a ``str`` as input, and produces an ``skbio.DistanceMatrix`` as output. The signature for this function is:
 
 ```python
 def beta_phylogenetic(table: biom.Table, phylogeny: skbio.TreeNode,
                       metric: str)-> skbio.DistanceMatrix:
 ```
 
-As far as QIIME is concerned, it doesn't matter what happens inside this function (as long as it adheres to the contract defined by the signature regarding the input and output types). For example, [``q2_diversity.beta_phylogenetic``](https://github.com/qiime2/q2-diversity/blob/786c88eec79542d957992308896b588740ea8b57/q2_diversity/_beta.py#L28) is making some calls to the ``skbio`` and ``biom`` APIs, but it could be doing anything, including making system calls (if your plugin is wrapping a command line application), calling an R library, etc.
+As far as QIIME is concerned, it doesn't matter what happens inside this function (as long as it adheres to the contract defined by the signature regarding the input and output types). For example, [``q2_diversity.beta_phylogenetic``](https://github.com/qiime2/q2-diversity/blob/0.0.1/q2_diversity/_beta.py#L28) is making some calls to the ``skbio`` and ``biom`` APIs, but it could be doing anything, including making system calls (if your plugin is wrapping a command line application), calling an R library, etc.
 
 ### Create a function that will be registered as a ``Visualizer``
 
@@ -48,7 +48,7 @@ Next, at least one ``index.*`` file must be written to ``output_dir`` by the fun
 
 Finally, the function cannot return anything, and its return type should be annotated as ``None``.
 
-[``q2_diversity.alpha_compare``](https://github.com/qiime2/q2-diversity/blob/786c88eec79542d957992308896b588740ea8b57/q2_diversity/_alpha.py#L69) is an example of a function that can be registered as a ``Visualizer``. In addition to its ``output_dir``, it takes alpha diversity results in a ``pandas.Series`` and sample metadata in a ``qiime.MetadataCategory`` and creates several different files (figures and tables) that are linked and/or presented in an ``index.html`` file. The signature of this function is:
+[``q2_diversity.alpha_compare``](https://github.com/qiime2/q2-diversity/blob/0.0.1/q2_diversity/_alpha.py#L69) is an example of a function that can be registered as a ``Visualizer``. In addition to its ``output_dir``, it takes alpha diversity results in a ``pandas.Series`` and sample metadata in a ``qiime.MetadataCategory`` and creates several different files (figures and tables) that are linked and/or presented in an ``index.html`` file. The signature of this function is:
 
 ```python
 def alpha_compare(output_dir: str, alpha_diversity: pd.Series,
@@ -81,7 +81,7 @@ The ``name`` parameter is the name that users will use to access your plugin fro
 
 ``package`` should be the Python package name for your plugin.
 
-This can happen anywhere in your project, but by convention this will be done in a file called ``plugin_setup.py``. For an example, see [``q2_diversity/plugin_setup.py``](https://github.com/qiime2/q2-diversity/blob/786c88eec79542d957992308896b588740ea8b57/q2_diversity/plugin_setup.py).
+This can happen anywhere in your project, but by convention this will be done in a file called ``plugin_setup.py``. For an example, see [``q2_diversity/plugin_setup.py``](https://github.com/qiime2/q2-diversity/blob/0.0.1/q2_diversity/plugin_setup.py).
 
 ## Registering an ``Action``
 
@@ -152,18 +152,7 @@ Finally, you need to tell QIIME where to find your instantiated ``Plugin`` objec
 
 ```python
 setup(
-    name="q2-diversity",
-    version="0.0.0-dev",
-    packages=find_packages(),
-    install_requires=['q2-feature-table', 'scikit-bio', 'qiime >= 2.0.0',
-                      'q2-types', 'seaborn', 'statsmodels', 'scipy',
-                      'numpy', 'pandas', 'biom-format >= 2.1.5, < 2.2.0'],
-    package_data={'q2_diversity': ['markdown/*md']},
-    author="Greg Caporaso",
-    author_email="gregcaporaso@gmail.com",
-    description="Core diversity analyses.",
-    license="BSD",
-    url="http://www.qiime.org",
+    ...
     entry_points={
         'qiime.plugins': ['q2-diversity=q2_diversity.plugin_setup:plugin']
     }
