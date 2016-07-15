@@ -1,6 +1,6 @@
-**Disclaimer:** *This wiki page is temporary documentation for QIIME 2 while we're in our pre-alpha-release development stage. These are primarily geared toward QIIME developers or users who are interested in experimenting with a pre-release version of QIIME 2. When we have our first official alpha release, these instructions will be available on the QIIME website, and will be much simpler. These instructions will currently will not work on Windows.*
+**Disclaimer:** *This wiki page is temporary documentation for QIIME 2 while we're in our alpha release phase. These are primarily geared toward QIIME developers or users who are interested in experimenting with an alpha version of QIIME 2. Our documentation will move to www.qiime.org when we transition to our beta release phase, and installation will be much simpler. These instructions will currently will not work on Windows.*
 
-This document describes how to install the QIIME 2 framework, some QIIME 2 interfaces, and some QIIME 2 plugins. It then illustrates how to use the system to do a basic analysis on test data files using two different interfaces. To run this demo, you'll need to install [Miniconda](http://conda.pydata.org/miniconda.html) if you don't already have it installed.
+This document describes how to install the QIIME 2 framework and some QIIME 2 interfaces and plugins. It then illustrates how to use the system to do a basic analysis on test data files using [q2cli](https://github.com/qiime2/q2cli), a QIIME 2 command line interface. To run this demo, you'll need to install [Miniconda](http://conda.pydata.org/miniconda.html) if you don't already have it installed.
 
 # Create a working directory and download example QIIME 2 artifact files
 
@@ -25,14 +25,14 @@ curl -O https://dl.dropboxusercontent.com/u/2868868/q2-demo-sample-md.tsv
 
 # Install QIIME 2 framework and command line interface
 
-First we'll install ``qiime``, which is the QIIME 2 framework, and ``q2cli``, which is the QIIME 2 command line interface, in a new Python 3 conda environment. Since there are not official releases of these packages yet, you can install the development versions as follows.
+First we'll install ``qiime``, which is the QIIME 2 framework, and ``q2cli``, which is the QIIME 2 command line interface, in a new Python 3 conda environment.
 
 ```bash
-conda create -n q2test python=3.5 qiime q2cli -c qiime2 -c biocore
+conda create -n q2test -c qiime2 python=3.5 qiime q2cli
 source activate q2test
 ```
 
-You can now run ``qiime --help`` to see the available commands. You can discover what plugins you currently have installed, as well as other information about qiime installation, by running ``qiime info``.
+You can now run ``qiime --help`` to see the available commands. You can discover what plugins you currently have installed (there aren't any installed yet), as well as other information about your QIIME installation, by running ``qiime info``.
 
 ```bash
 qiime --help
@@ -42,13 +42,13 @@ qiime info
 There's not much to do without some plugins, so install the ``q2-types`` and ``q2-feature-table`` plugins and execute the ``qiime info`` command again.
 
 ```bash
-conda install q2-types q2-feature-table -c qiime2 -c biocore -c bioconda 
+conda install -c qiime2 -c biocore -c bioconda q2-types q2-feature-table 
 qiime info
 ```
 
 All installed plugins will be listed here, so you should now see that you have two plugins installed.
 
-If you call ``qiime --help`` again, you'll see that you now have two new commands available, corresponding to those plugins. To see what subcommands the ``q2-feature-table`` plugin defines, call it with ``--help``:
+If you call ``qiime --help`` again, you'll see that you now have a new command available, corresponding to the `q2-feature-table` plugin (the `q2-types` plugin does not have any actions to perform so it is not listed as a subcommand). To see what subcommands the ``q2-feature-table`` plugin defines, call it with ``--help``:
 
 ```bash
 qiime feature-table --help
@@ -57,12 +57,12 @@ qiime feature-table --help
 Install the ``q2-diversity`` plugin as well. You'll then have three plugins installed.
 
 ```bash
-conda install q2-diversity -c qiime2
+conda install -c qiime2 q2-diversity
 qiime info
 qiime diversity --help
 ```
 
-Now you're ready to run a command that actually does some work. The ``qiime diversity core_metrics`` *Method* is a good one for this. This takes a feature table (a BIOM table, in QIIME 1 terminology), a phylogenetic tree, and a rarefaction depth as input. It will rarefy the feature table to the requested rarefaction depth, then compute two alpha diversity metrics (Faith's PD and observed OTUs), four beta diversity metrics (Jaccard, Bray-Curtis, unweighted UniFrac, and weighted UniFrac), and then run principal coordinate analysis (PCoA) on resulting beta diversity distance metrics.
+Now you're ready to run a command that performs an analysis. The ``qiime diversity core_metrics`` *method* is a good one for this. This takes a feature table (a BIOM table, in QIIME 1 terminology), a phylogenetic tree, and a rarefaction depth as input. It will rarefy the feature table to the requested rarefaction depth, then compute two alpha diversity metrics (Faith's PD and observed OTUs), four beta diversity metrics (Jaccard, Bray-Curtis, unweighted UniFrac, and weighted UniFrac), and then run principal coordinate analysis (PCoA) on the resulting beta diversity distance matrices.
 
 ```bash
 qiime diversity core_metrics --table feature-table-frequency.qza --phylogeny phylogeny.qza --counts-per-sample 100 --faith-pd-vector pd --observed-otus-vector obs-ots --unweighted-unifrac-distance-matrix uu-dm --weighted-unifrac-distance-matrix wu-dm --jaccard-distance-matrix j-dm --bray-curtis-distance-matrix bc-dm --unweighted-unifrac-pcoa-results uu-pc --weighted-unifrac-pcoa-results wu-pc --jaccard-pcoa-results j-pc --bray-curtis-pcoa-results bc-pc
@@ -70,10 +70,10 @@ qiime diversity core_metrics --table feature-table-frequency.qza --phylogeny phy
 
 At this stage you'll have generated data as QIIME Zipped Artifact (``.qza``) files.
 
-QIIME plugins also provide *Visualizers* to help with interpretation of these data. We'll apply two visualizers here, and then learn how to interact with them directly. First, we'll install the [Emperor](http://biocore.github.io/emperor/) QIIME plugin:
+QIIME plugins also provide *visualizers* to help with interpretation of these data. We'll apply two visualizers here, and then learn how to interact with them directly. First, we'll install the [Emperor](http://biocore.github.io/emperor/) QIIME plugin:
 
 ```bash
-conda install q2-emperor -c qiime2 -c biocore
+conda install -c qiime2 -c biocore q2-emperor
 ```
 
 We'll then generate one alpha diversity visualization, and one beta diversity ordination visualization:
