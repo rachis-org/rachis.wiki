@@ -28,10 +28,8 @@ curl -O https://dl.dropboxusercontent.com/u/2868868/q2-demo-sample-md.tsv
 First we'll install ``qiime``, which is the QIIME 2 framework, and ``q2cli``, which is the QIIME 2 command line interface, in a new Python 3 conda environment. Since there are not official releases of these packages yet, you can install the development versions as follows.
 
 ```bash
-conda create -n q2test python=3.5 jupyter scikit-bio -c biocore
+conda create -n q2test python=3.5 qiime q2cli -c qiime2 -c biocore
 source activate q2test
-# install qiime and q2cli
-pip install https://github.com/qiime2/qiime2/archive/master.zip https://github.com/qiime2/q2cli/archive/master.zip
 ```
 
 You can now run ``qiime --help`` to see the available commands. You can discover what plugins you currently have installed, as well as other information about qiime installation, by running ``qiime info``.
@@ -44,7 +42,7 @@ qiime info
 There's not much to do without some plugins, so install the ``q2-types`` and ``q2-feature-table`` plugins and execute the ``qiime info`` command again.
 
 ```bash
-pip install https://github.com/qiime2/q2-types/archive/master.zip https://github.com/qiime2/q2-feature-table/archive/master.zip
+conda install q2-types q2-feature-table -c qiime2 -c bioconda -c biocore
 qiime info
 ```
 
@@ -59,12 +57,12 @@ qiime feature-table --help
 Install the ``q2-diversity`` plugin as well. You'll then have three plugins installed.
 
 ```bash
-pip install https://github.com/qiime2/q2-diversity/archive/master.zip
+conda install q2-diversity -c qiime2
 qiime info
 qiime diversity --help
 ```
 
-Now you're ready to run a command that actually does some work. The ``qiime diversity core_metrics`` *Method* is a good one for this. This takes a feature table (a BIOM table, in QIIME 1 terminology), a phylogenetic tree, and a rarefaction depth as input. It will rarify the feature table to the requested rarefaction depth, then compute two alpha diversity metrics (Faith's PD and observed OTUs), four beta diversity metrics (Jaccard, Bray-Curtis, unweighted UniFrac, and weighted UniFrac), and then run principal coordinate analysis (PCoA) on resulting beta diversity distance metrics.
+Now you're ready to run a command that actually does some work. The ``qiime diversity core_metrics`` *Method* is a good one for this. This takes a feature table (a BIOM table, in QIIME 1 terminology), a phylogenetic tree, and a rarefaction depth as input. It will rarefy the feature table to the requested rarefaction depth, then compute two alpha diversity metrics (Faith's PD and observed OTUs), four beta diversity metrics (Jaccard, Bray-Curtis, unweighted UniFrac, and weighted UniFrac), and then run principal coordinate analysis (PCoA) on resulting beta diversity distance metrics.
 
 ```bash
 qiime diversity core_metrics --table feature-table-frequency.qza --phylogeny phylogeny.qza --counts-per-sample 100 --faith-pd-vector pd --observed-otus-vector obs-ots --unweighted-unifrac-distance-matrix uu-dm --weighted-unifrac-distance-matrix wu-dm --jaccard-distance-matrix j-dm --bray-curtis-distance-matrix bc-dm --unweighted-unifrac-pcoa-results uu-pc --weighted-unifrac-pcoa-results wu-pc --jaccard-pcoa-results j-pc --bray-curtis-pcoa-results bc-pc
@@ -75,8 +73,7 @@ At this stage you'll have generated data as QIIME Zipped Artifact (``.qza``) fil
 QIIME plugins also provide *Visualizers* to help with interpretation of these data. We'll apply two visualizers here, and then learn how to interact with them directly. First, we'll install the [Emperor](http://biocore.github.io/emperor/) QIIME plugin:
 
 ```bash
-pip install https://github.com/biocore/emperor/archive/new-api.zip
-pip install https://github.com/qiime2/q2-emperor/archive/master.zip
+conda install q2-emperor -c qiime2 -c biocore
 ```
 
 We'll then generate one alpha diversity visualization, and one beta diversity ordination visualization:
