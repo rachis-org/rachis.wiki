@@ -1,6 +1,8 @@
 ![](https://raw.githubusercontent.com/biocore/qiime/1.9.1/doc/images/qiime_logo_large.png)
 
-The QIIME 2 alpha release is scheduled for 7/15/2016, timed with @gregcaporaso's talk at SciPy 2016. The documentation on this site refers to the alpha release, so may not be completely correct until then.
+**Disclaimer:** *These wiki pages serve as temporary documentation for QIIME 2 while we're in our alpha release phase. They are primarily geared toward QIIME developers or users who are interested in experimenting with an alpha version of QIIME 2. Our documentation will move to www.qiime.org when we transition to our beta release phase. The wiki instructions will currently will not work on Windows.*
+
+See the [release notes](https://github.com/qiime2/qiime2/releases/tag/2.0.1) for details about the QIIME 2 alpha release.
 
 # Using QIIME 2
 
@@ -18,8 +20,8 @@ Plugins provide a way for microbiome bioinformatics developers to make their too
 
 Interfaces provide a way for software engineers to build custom interfaces around QIIME, which can include embedding QIIME as a component in other systems (e.g., cloud-based bioinformatics platforms). We have not yet developed our interface developer documentation, but two examples are currently available: [q2cli](https://github.com/qiime2/q2cli) and [QIIME Studio](https://github.com/qiime2/qiime-studio). q2cli is a simpler starting point. We will have detailed interface developer documentation available soon.
 
-**While QIIME 2 is in its alpha release stage, backward incompatible interface changes that impact plugins and interfaces can and will occur.** We will make every effort to minimize these, and we will always document these in the QIIME 2 ChangeLog.
+**While QIIME 2 is in its alpha release stage, backward incompatible interface changes that impact plugins and interfaces can and will occur.** We will make every effort to minimize these, and we will always document these in the [QIIME 2 ChangeLog](https://github.com/qiime2/qiime2/blob/master/CHANGELOG.md).
 
 # Getting updates
 
-For updates on QIIME 2, you should [follow @qiime_ on twitter](https://twitter.com/qiime_). To learn about where we're going with QIIME 2, see @gregcaporaso's blog post, [*QIIME 2 will revolutionize microbiome bioinformatics*](http://americangut.org/qiime-2-will-revolutionize-microbiome-bioinformatics/). *@gregcaporaso's SciPy presentation (scheduled for 7/15/12016) on the alpha release of QIIME 2 will be posted here when it is available on YouTube.*
+For updates on QIIME 2, you should [follow @qiime_ on twitter](https://twitter.com/qiime_). To learn about where we're going with QIIME 2, see @gregcaporaso's blog post, [*QIIME 2 will revolutionize microbiome bioinformatics*](http://americangut.org/qiime-2-will-revolutionize-microbiome-bioinformatics/). *@gregcaporaso's SciPy presentation (scheduled for 7/15/2016) on the alpha release of QIIME 2 will be posted here when it is available on YouTube.*
