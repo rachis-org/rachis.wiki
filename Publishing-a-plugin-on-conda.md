@@ -1,6 +1,6 @@
 *These instructions are intended for QIIME 2 and plugin developers. If you are just using QIIME 2, you probably don't need to, but are welcome to read these notes.*
 
-You'll need to have ``conda-build`` and ``anaconda-client`` installed to perform these steps. Both can be conda-installed. First, log into anaconda with your anaconda username using the following command. You should have access to push to the ``qiime2`` anaconda account through your account (if you don't, get in touch with [@gregcaporaso](https://github.com/gregcaporaso) who is the owner of that account).
+You'll need to have ``conda-build`` and ``anaconda-client`` installed to perform these steps. Both can be conda-installed. First, log into anaconda with your anaconda username using the following command. You should have access to push to the anaconda account through your account (if you don't, get in touch with the owner of that account).
 
     anaconda login
 
@@ -18,12 +18,12 @@ The order in which the channels are specified are very important, as soon as con
 
 Once the build completes successfully you will have a bdist of a 3.5 package. The absolute path to the packages will be provided as output from the ``conda build`` command. 
 
-    anaconda upload -u qiime2 <package-filepath>
+    anaconda upload -u <your-conda-channel> <package-filepath>
 
 ``<package-filepath>`` should be replaced with the path to the package that was was created above. 
 
-After uploading, you should create new environments for every package you uploaded, install the package from each package, and re-run the tests. You can install the packages you uploaded as follows:
+After uploading, you should create a new environment for the package you uploaded, install the package, and re-run the tests. You can install the package you uploaded as follows:
 
-    conda install -c https://conda.anaconda.org/qiime2 <your package>
+    conda install -c <your-conda-channel> <your package>
 
 **NOTE: an admin must be the first user to upload to a conda channel, then other users on a release-manager list can upload**
