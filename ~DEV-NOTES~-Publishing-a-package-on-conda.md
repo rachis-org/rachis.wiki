@@ -14,6 +14,8 @@ Next you should expect to run `conda build` to see what is not available on cond
 
     conda build -c <dependency1> -c <dependency2> <project name> --python 3.5
 
+The order in which the channels are specified are very important, as soon as conda finds the package, it will use that channel, even if the package does not meet the version requirements.
+
 Once the build completes successfully you will have a bdist of a 3.5 package. The absolute path to the packages will be provided as output from the ``conda build`` command. 
 
     anaconda upload -u qiime2 <package-filepath>
