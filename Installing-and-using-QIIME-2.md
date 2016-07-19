@@ -42,7 +42,7 @@ qiime info
 There's not much to do without some plugins, so install the ``q2-types`` and ``q2-feature-table`` plugins and execute the ``qiime info`` command again.
 
 ```bash
-conda install -c qiime2 -c biocore -c bioconda q2-types q2-feature-table 
+conda install -c qiime2 -c biocore -c bioconda q2-types q2-feature-table
 qiime info
 ```
 
@@ -62,13 +62,13 @@ qiime info
 qiime diversity --help
 ```
 
-Now you're ready to run a command that performs an analysis. The ``qiime diversity core_metrics`` *method* is a good one for this. This takes a feature table (a BIOM table, in QIIME 1 terminology), a phylogenetic tree, and a rarefaction depth as input. It will rarefy the feature table to the requested rarefaction depth, then compute two alpha diversity metrics (Faith's PD and observed OTUs), four beta diversity metrics (Jaccard, Bray-Curtis, unweighted UniFrac, and weighted UniFrac), and then run principal coordinate analysis (PCoA) on the resulting beta diversity distance matrices.
+Now you're ready to run a command that performs an analysis. The ``qiime diversity core-metrics`` *method* is a good one for this. This takes a feature table (a BIOM table, in QIIME 1 terminology), a phylogenetic tree, and a rarefaction depth as input. It will rarefy the feature table to the requested rarefaction depth, then compute two alpha diversity metrics (Faith's PD and observed OTUs), four beta diversity metrics (Jaccard, Bray-Curtis, unweighted UniFrac, and weighted UniFrac), and then run principal coordinate analysis (PCoA) on the resulting beta diversity distance matrices.
 
 ```bash
-qiime diversity core_metrics --table feature-table-frequency.qza --phylogeny phylogeny.qza --counts-per-sample 100 --faith-pd-vector pd --observed-otus-vector obs-otus --unweighted-unifrac-distance-matrix uu-dm --weighted-unifrac-distance-matrix wu-dm --jaccard-distance-matrix j-dm --bray-curtis-distance-matrix bc-dm --unweighted-unifrac-pcoa-results uu-pc --weighted-unifrac-pcoa-results wu-pc --jaccard-pcoa-results j-pc --bray-curtis-pcoa-results bc-pc
+qiime diversity core-metrics --i-table feature-table-frequency.qza --i-phylogeny phylogeny.qza --p-counts-per-sample 100 --o-faith-pd-vector pd --output-dir cm_output
 ```
 
-At this stage you'll have generated data as QIIME Zipped Artifact (``.qza``) files.
+At this stage you will have generated data as QIIME Zipped Artifact (``.qza``) files. The `pd.qza` file, which we explicity specified the name for, will be in your current working directory, and the nine remaining output files will be placed in your `cm_output` directory that was created by using `q2cli`'s optional `--output-dir` flag saved under their parameter names. We kept our `pd.qza` file in the current directory for use later on in this walkthrough.
 
 QIIME plugins also provide *visualizers* to help with interpretation of these data. We'll apply two visualizers here, and then learn how to interact with them directly. First, we'll install the [Emperor](http://biocore.github.io/emperor/) QIIME plugin:
 
@@ -79,8 +79,8 @@ conda install -c qiime2 -c biocore q2-emperor
 We'll then generate one alpha diversity visualization, and one beta diversity ordination visualization:
 
 ```bash
-qiime diversity alpha_compare --alpha-diversity pd.qza --metadata-file q2-demo-sample-md.tsv --metadata-category SampleType --visualization pd-compare
-qiime emperor plot --pcoa uu-pc.qza --sample-metadata-file q2-demo-sample-md.tsv --visualization uu-emperor
+qiime diversity alpha-compare --i-alpha-diversity pd.qza --m-metadata-file q2-demo-sample-md.tsv --m-metadata-category SampleType --o-visualization pd-compare
+qiime emperor plot --i-pcoa uu-pc.qza --m-sample-metadata-file q2-demo-sample-md.tsv --o-visualization uu-emperor
 ```
 
 Each of these will create a QIIME Zipped Visualization (``.qzv``) file. Different interfaces will provide support for interacting with these in their own ways, but on their own, these are simply zip files. They can be unzipped with graphical or command line zip tools (e.g., ``unzip``). You can view these using the command line interface as follows:
