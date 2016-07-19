@@ -18,9 +18,9 @@ Next, download these demo ``.qza`` (QIIME zipped artifact) files to that directo
 
 (with `curl`):
  ```bash
-curl -O https://raw.githubusercontent.com/qiime2/q2-types/master/q2_types/tests/data/feature-table-frequency.qza
-curl -O https://raw.githubusercontent.com/qiime2/q2-types/master/q2_types/tests/data/phylogeny.qza
-curl -O https://dl.dropboxusercontent.com/u/2868868/q2-demo-sample-md.tsv
+curl -sO https://raw.githubusercontent.com/qiime2/q2-types/master/q2_types/tests/data/feature-table-frequency.qza
+curl -sO https://raw.githubusercontent.com/qiime2/q2-types/master/q2_types/tests/data/phylogeny.qza
+curl -sO https://dl.dropboxusercontent.com/u/2868868/q2-demo-sample-md.tsv
  ```
 
 # Install QIIME 2 framework and command line interface
