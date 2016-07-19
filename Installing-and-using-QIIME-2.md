@@ -65,10 +65,10 @@ qiime diversity --help
 Now you're ready to run a command that performs an analysis. The ``qiime diversity core-metrics`` *method* is a good one for this. This takes a feature table (a BIOM table, in QIIME 1 terminology), a phylogenetic tree, and a rarefaction depth as input. It will rarefy the feature table to the requested rarefaction depth, then compute two alpha diversity metrics (Faith's PD and observed OTUs), four beta diversity metrics (Jaccard, Bray-Curtis, unweighted UniFrac, and weighted UniFrac), and then run principal coordinate analysis (PCoA) on the resulting beta diversity distance matrices.
 
 ```bash
-qiime diversity core-metrics --i-table feature-table-frequency.qza --i-phylogeny phylogeny.qza --p-counts-per-sample 100 --o-faith-pd-vector pd --output-dir cm_output
+qiime diversity core-metrics --i-table feature-table-frequency.qza --i-phylogeny phylogeny.qza --p-counts-per-sample 100 --o-faith-pd-vector pd --o-unweighted-unifrac-pcoa-results uu-pc.qza --output-dir cm-output
 ```
 
-At this stage you will have generated data as QIIME Zipped Artifact (``.qza``) files. The `pd.qza` file, which we explicity specified the name for, will be in your current working directory, and the nine remaining output files will be placed in your `cm_output` directory that was created by using `q2cli`'s optional `--output-dir` flag saved under their parameter names. We kept our `pd.qza` file in the current directory for use later on in this walkthrough.
+At this stage you will have generated data as QIIME Zipped Artifact (``.qza``) files. The `pd.qza` and `uu-pc.qza` files, which we explicitly specified the names for, will be written to your current working directory, and the eight remaining output files will be placed in your `cm-output` directory that was created by using `q2cli`'s optional `--output-dir` option. File paths for all output artifacts and visualizations (i.e., parameters beginning with ``--o-``) are optional: you can specify them if you'd like explicit control over the path they will be written to, or you can not specify them and they will be written to the directory specified by ``--output-dir`` with a default name. We kept the `pd.qza` and `uu-pc.qza` files in the current directory for use later in this tutorial.
 
 QIIME plugins also provide *visualizers* to help with interpretation of these data. We'll apply two visualizers here, and then learn how to interact with them directly. First, we'll install the [Emperor](http://biocore.github.io/emperor/) QIIME plugin:
 
