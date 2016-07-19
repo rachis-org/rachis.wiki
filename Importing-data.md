@@ -4,7 +4,7 @@ In order to use QIIME 2, we require input data to be wrapped in `Artifacts`. Thi
 
 This is simple with `q2cli`, first let's download an example `biom` table:
 ```bash
-curl https://dl.dropboxusercontent.com/u/2868868/data/qiime2/feature-table.biom -o feature-table.biom
+curl -sO https://dl.dropboxusercontent.com/u/2868868/data/qiime2/feature-table.biom
 ```
 
 Next we will use the import command from `qiime tools`, it requires a type, input-path, and output-path:
