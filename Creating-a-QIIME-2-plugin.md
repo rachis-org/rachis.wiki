@@ -138,7 +138,7 @@ Registering ``q2_diversity.alpha_compare`` as a ``Visualizer`` looks like the fo
 ```python
 plugin.visualizers.register_function(
     function=q2_diversity.alpha_compare,
-    inputs={'alpha_diversity': AlphaDiversity},
+    inputs={'alpha_diversity': SampleData[AlphaDiversity]},
     parameters={'metadata': MetadataCategory},
     name='Alpha diversity comparisons',
     description=("Visually and statistically compare groups of alpha diversity"

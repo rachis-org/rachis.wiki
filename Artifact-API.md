@@ -17,7 +17,7 @@ ImportError: cannot import name 'feature_table'
 Then, reinstall the ``q2-feature-table`` and ``q2-diversity`` plugins (`q2-diversity` was uninstalled automatically when we uninstalled `q2-feature-table` above because it depends on `q2-feature-table`).
 
 ```bash
-conda install -c qiime2 q2-feature-table q2-diversity 
+conda install -c qiime2 q2-feature-table q2-diversity
 ```
 
 Open your interpreter, and you should now be able to import this plugin:
@@ -63,7 +63,7 @@ K3.R                               0.0                        1.0
 ...
 ```
 
-The ``rarefied_table`` artifact can be passed to methods of other QIIME 2 plugins. Here we'll compute the *Observed OTUs* alpha diversity metric using the ``q2-diversity`` plugin. The resulting ``Artifact`` will be of type ``AlphaDiversity``, and we can access a ``pd.Series`` as a view of this ``Artifact``.
+The ``rarefied_table`` artifact can be passed to methods of other QIIME 2 plugins. Here we'll compute the *Observed OTUs* alpha diversity metric using the ``q2-diversity`` plugin. The resulting ``Artifact`` will be of type ``SampleData[AlphaDiversity]``, and we can access a ``pd.Series`` as a view of this ``Artifact``.
 
 ```python
 >>> from qiime.plugins import diversity

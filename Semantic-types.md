@@ -22,4 +22,4 @@ The following semantic types are defined by, and importable from, the [`q2-types
 
 ``PCoAResults``: The results of running principal coordinate analysis.
 
-``AlphaDiversity``: The results of computing an alpha diversity metric on one or more samples.
+``SampleData[AlphaDiversity]``: The results of computing an alpha diversity metric on one or more samples.
