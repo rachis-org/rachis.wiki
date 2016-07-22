@@ -22,6 +22,8 @@ Interfaces provide a way for software engineers to build custom interfaces aroun
 
 **While QIIME 2 is in its alpha release stage, backward incompatible interface changes that impact plugins and interfaces can and will occur.** We will make every effort to minimize these, and we will always document these in the [QIIME 2 ChangeLog](https://github.com/qiime2/qiime2/blob/master/CHANGELOG.md).
 
+**The QIIME 2 developers use Slack for instant message discussion of development topics.** If you're working on plugin or interface development and need help, you should [join our Slack team](http://qiime2-slackin.qiime.org) and then get in touch on the ``#developers`` channel at https://qiime2.slack.com. This will be more reliable than emailing one of the developers directly. 
+
 # Getting updates
 
 For updates on QIIME 2, you should [follow @qiime_ on twitter](https://twitter.com/qiime_). To learn about where we're going with QIIME 2, see @gregcaporaso's blog post, [*QIIME 2 will revolutionize microbiome bioinformatics*](http://americangut.org/qiime-2-will-revolutionize-microbiome-bioinformatics/). *@gregcaporaso's SciPy presentation (scheduled for 7/15/2016) on the alpha release of QIIME 2 will be posted here when it is available on YouTube.*
