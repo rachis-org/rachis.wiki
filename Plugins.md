@@ -8,4 +8,4 @@ The statuses listed in this spreadsheet mean the following:
 
 If you'd like to develop a QIIME 2 plugin, get in touch on our Slack channel (details [here](https://github.com/qiime2/qiime2/wiki#programming-with-qiime-2)) to request edit access to the spreadsheet. 
 
-If you're looking for documentation on how to create a QIIME 2 plugin, see [[Creating-a-QIIME-2-plugin]].
+If you're looking for documentation on plugin development, see [[Creating a QIIME 2 plugin]].
