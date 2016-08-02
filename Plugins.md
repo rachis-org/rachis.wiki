@@ -1,4 +1,4 @@
-QIIME's analysis functionality comes in the form of plugins. As we progress through our alpha release phase we plan to develop a mechanism for allowing users to discover what plugins are available. Our initial draft of this is the [QIIME 2 Plugins Google Spreadsheet](https://docs.google.com/spreadsheets/d/1KdgbooDDuh_aE-aCGlVLNgMCli513wU9E5_PgpL6tbY/pubhtml?gid=0&single=true). 
+QIIME's analysis functionality comes in the form of plugins. As we progress through our alpha release phase we plan to develop a mechanism for allowing users to discover what plugins are available. Our initial draft of this is the [QIIME 2 Plugins spreadsheet](https://docs.google.com/spreadsheets/d/1KdgbooDDuh_aE-aCGlVLNgMCli513wU9E5_PgpL6tbY/pubhtml?gid=0&single=true). 
 
 The ``Status`` categories used in this spreadsheet are the following:
 * ``Released`` : The plugin is currently installable with ``conda install -c qiime2``. 
