@@ -42,7 +42,7 @@ qiime info
 There's not much to do without some plugins, so install the ``q2-types`` and ``q2-feature-table`` plugins and execute the ``qiime info`` command again.
 
 ```bash
-conda install -c qiime2 -c biocore -c bioconda q2-types q2-feature-table
+conda install -c qiime2 -c biocore q2-types q2-feature-table
 qiime info
 ```
 
