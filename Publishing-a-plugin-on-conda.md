@@ -1,4 +1,4 @@
-**IMPORTANT:** These instructions no longer work. We are working on fixing them.**
+**IMPORTANT:** These instructions no longer work. We are working on fixing them.
 
 *These instructions are intended for QIIME 2 and plugin developers. If you are just using QIIME 2, you probably don't need to, but are welcome to read these notes.*
 
