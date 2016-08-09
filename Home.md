@@ -28,4 +28,4 @@ Interfaces provide a way for software engineers to build custom interfaces aroun
 
 For updates on QIIME 2, you should [follow @qiime_ on twitter](https://twitter.com/qiime_).
 
-To learn about where we're going with QIIME 2, see @gregcaporaso's blog post, [*QIIME 2 will revolutionize microbiome bioinformatics*](http://americangut.org/qiime-2-will-revolutionize-microbiome-bioinformatics/) (15 April 2016) and [SciPy 2016 presentation](https://www.youtube.com/watch?v=tLtGg21Yu9Q) (15 July 2016).
+To learn about where we're going with QIIME 2, see @gregcaporaso's blog post, [*QIIME 2 will revolutionize microbiome bioinformatics*](http://americangut.org/qiime-2-will-revolutionize-microbiome-bioinformatics/) (15 April 2016), and [SciPy 2016 presentation](https://www.youtube.com/watch?v=tLtGg21Yu9Q) (15 July 2016).
