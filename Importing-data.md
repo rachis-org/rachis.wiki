@@ -34,4 +34,10 @@ qiime tools import --type "FeatureTable[Frequency]" --input-path feature-table.b
 Because we were dealing with a `biom` table of counts, we chose the semantic type of `FeatureTable[Frequency]`.
 Now we have a QIIME 2 Artifact called `ft-freqs.qza` that we can start using!
 
+We can view a summary of that table as follows:
+
+```bash
+qiime feature-table summarize --i-table ft-freqs.qza --o-visualization ft-freqs-summary
+qiime tools view ft-freqs-summary.qzv
+
 To see what semantic types are available in QIIME 2 and to learn more about them, see the [Semantic Types](https://github.com/qiime2/qiime2/wiki/Semantic-types) section of our documentation.
