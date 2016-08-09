@@ -17,7 +17,7 @@ ImportError: cannot import name 'feature_table'
 Then, reinstall the ``q2-feature-table`` and ``q2-diversity`` plugins (`q2-diversity` was uninstalled automatically when we uninstalled `q2-feature-table` above because it depends on `q2-feature-table`).
 
 ```bash
-conda install -c qiime2 q2-feature-table q2-diversity 
+conda install -c qiime2 q2-feature-table q2-diversity
 ```
 
 Open your interpreter, and you should now be able to import this plugin:
@@ -63,7 +63,7 @@ K3.R                               0.0                        1.0
 ...
 ```
 
-The ``rarefied_table`` artifact can be passed to methods of other QIIME 2 plugins. Here we'll compute the *Observed OTUs* alpha diversity metric using the ``q2-diversity`` plugin. The resulting ``Artifact`` will be of type ``AlphaDiversity``, and we can access a ``pd.Series`` as a view of this ``Artifact``.
+The ``rarefied_table`` artifact can be passed to methods of other QIIME 2 plugins. Here we'll compute the *Observed OTUs* alpha diversity metric using the ``q2-diversity`` plugin. The resulting ``Artifact`` will be of type ``SampleData[AlphaDiversity]``, and we can access a ``pd.Series`` as a view of this ``Artifact``.
 
 ```python
 >>> from qiime.plugins import diversity
@@ -89,7 +89,7 @@ Finally, we can save our ``Artifacts`` and exit the interpreter as follows:
 >>> exit
 ```
 
-One powerful feature of QIIME 2 is that you can combine interfaces. For example, you could develop a Python script that automatically processes files for you to generate results as we just did, and then perform analysis of those files using the command line interface or [[QIIME-Studio]]. For example, you could now continue your analysis and view some results on the command line as follows:
+One powerful feature of QIIME 2 is that you can combine interfaces. For example, you could develop a Python script that automatically processes files for you to generate results as we just did, and then perform analysis of those files using the command line interface or [[QIIME Studio]]. For example, you could now continue your analysis and view some results on the command line as follows:
 
 ```bash
 qiime diversity alpha-compare --i-alpha-diversity oo.qza --m-metadata-file q2-demo-sample-md.tsv --m-metadata-category Subject --o-visualization oo-compare
