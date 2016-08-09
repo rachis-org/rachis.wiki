@@ -1,3 +1,5 @@
+**IMPORTANT:** These instructions no longer work. We are working on fixing them.
+
 *These instructions are intended for QIIME 2 and plugin developers. If you are just using QIIME 2, you probably don't need to, but are welcome to read these notes.*
 
 You'll need to have ``conda-build`` and ``anaconda-client`` installed to perform these steps. Both can be conda-installed. First, log into anaconda with your anaconda username using the following command. You should have access to push to the anaconda account through your account (if you don't, get in touch with the owner of that account).

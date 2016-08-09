@@ -8,7 +8,7 @@ QIIME 2 defines semantic types to help users avoid using functionality incorrect
 
 # Known semantic types
 
-The following semantic types are defined by, and importable from, the [`q2-types`](https://github.com/qiime2/q2-types) plugin. It is also possible to define semantic types in any plugin, so the available semantic types are not limited to those defined in `q2-types`. Instructions will be added soon for how to accomplish this.
+The following semantic types are defined by, and importable from, the [`q2-types`](https://github.com/qiime2/q2-types) plugin. It is also possible to define semantic types in any plugin, so the available semantic types are not limited to those defined in `q2-types`. Instructions will be added soon for how to accomplish this. In the meantime, you can refer to the [`q2-dummy-types`](https://github.com/qiime2/q2-dummy-types) repository for annotated examples.
 
 ``FeatureTable[Frequency]``: A feature table (e.g., samples by OTUs) where each value indicates the frequency of an OTU in the corresponding sample expressed as raw counts.
 
@@ -22,4 +22,12 @@ The following semantic types are defined by, and importable from, the [`q2-types
 
 ``PCoAResults``: The results of running principal coordinate analysis.
 
-``AlphaDiversity``: The results of computing an alpha diversity metric on one or more samples.
+``SampleData[AlphaDiversity]``: Alpha diversity values, each associated with a single sample identifier.
+
+``FeatureData[Taxonomy]``: Taxonomic information associated with a feature identifier.
+
+``FeatureData[Sequence]``: A single unaligned sequence associated with a feature identifier.
+
+``FeatureData[AlignedSequence]``: A single aligned sequence associated with a feature identifier, where the alignment is with respect to the aligned sequences associated with all of the other feature identifiers (i.e., when more than one feature identifier is present this represents a multiple sequence alignment).
+
+``ReferenceFeatures[SSU]``: A collection of reference features for small subunit rRNA data. This will include aligned and unaligned sequences, taxonomic annotations, and a phylogenetic tree. (Subtypes for other types of references will be added in the future, possibly including ``ReferenceFeatures[Genome]`` for shotgun analysis, and ``ReferenceFeatures[ITS]`` for fungal ITS analysis.)
