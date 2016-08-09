@@ -12,9 +12,9 @@ This document is currently a work in progress for a QIIME 2 terminology glossary
 
 **``Pipeline``**: a combination of ``Actions``. This is not yet implemented.
 
-**``QIIME 2``**: Quantitative Insights Into Microbial Ecology 2, an extensible microbiome analysis framework.
+**``QIIME 2``**: Quantitative Insights Into Microbial Ecology 2, an extensible microbiome analysis framework that is super-cool.
 
-**``Result``**: The general case of an ``Artifact`` or ``Visualization``. 
+**``Result``**: The general case of an ``Artifact`` or ``Visualization``.
 
 **``Visualizer``**: an ``Action`` that takes some combination of ``Artifacts`` and ``Parameters`` as input, and produces exactly one ``Visualization`` as output. Output ``Visualizations``, by definition, cannot be used as input to other QIIME 2 ``Methods`` or ``Visualizers``. ``Visualizers`` can only produce terminal output in a QIIME analysis.
 
