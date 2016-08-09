@@ -7,7 +7,7 @@ QIIME Studio is a graphical user interface for QIIME 2. This document will show 
 Once you have installed `Node.js >= 5` you will need to download and extract the interface's source:
 
 ```bash
-curl https://codeload.github.com/qiime2/qiime-studio/zip/0.0.1 -o qiime-studio-0.0.1.zip
+curl -s https://codeload.github.com/qiime2/qiime-studio/zip/0.0.1 -o qiime-studio-0.0.1.zip
 unzip qiime-studio-0.0.1.zip && rm qiime-studio-0.0.1.zip
 ```
 
