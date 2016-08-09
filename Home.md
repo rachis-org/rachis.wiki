@@ -1,6 +1,6 @@
 ![](https://raw.githubusercontent.com/biocore/qiime/1.9.1/doc/images/qiime_logo_large.png)
 
-**Disclaimer:** *These wiki pages serve as temporary documentation for QIIME 2 while we're in our alpha release phase. They are primarily geared toward QIIME developers or users who are interested in experimenting with an alpha version of QIIME 2. Our documentation will move to www.qiime.org when we transition to our beta release phase. The wiki instructions will currently will not work on Windows.*
+**Disclaimer:** *These wiki pages serve as temporary documentation for QIIME&trade; 2 while we're in our alpha release phase. They are primarily geared toward QIIME developers or users who are interested in experimenting with an alpha version of QIIME 2. Our documentation will move to www.qiime.org when we transition to our beta release phase. The wiki instructions will currently will not work on Windows.*
 
 See the [release notes](https://github.com/qiime2/qiime2/releases/tag/2.0.1) for details about the QIIME 2 alpha release.
 
@@ -22,7 +22,7 @@ Interfaces provide a way for software engineers to build custom interfaces aroun
 
 **While QIIME 2 is in its alpha release stage, backward incompatible interface changes that impact plugins and interfaces can and will occur.** We will make every effort to minimize these, and we will always document these in the [QIIME 2 ChangeLog](https://github.com/qiime2/qiime2/blob/master/CHANGELOG.md).
 
-**The QIIME 2 developers use Slack for instant message discussion of development topics.** If you're working on plugin or interface development and need help, you should [join our Slack team](http://qiime2-slackin.qiime.org) and then get in touch on the ``#developers`` channel at https://qiime2.slack.com. This will be more reliable than emailing one of the developers directly. 
+**The QIIME 2 developers use Slack for instant message discussion of development topics.** If you're working on plugin or interface development and need help, you should [join our Slack team](http://qiime2-slackin.qiime.org) and then get in touch on the ``#developers`` channel at https://qiime2.slack.com. This will be more reliable than emailing one of the developers directly.
 
 # Getting updates
 
