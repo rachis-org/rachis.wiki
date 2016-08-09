@@ -1,4 +1,4 @@
-**Disclaimer:** *This wiki page is temporary documentation for QIIME 2 while we're in our alpha release phase. These are primarily geared toward QIIME developers or users who are interested in experimenting with an alpha version of QIIME 2. Our documentation will move to www.qiime.org when we transition to our beta release phase, and installation will be much simpler. These instructions will currently will not work on Windows.*
+**Disclaimer:** *This wiki page is temporary documentation for QIIME 2 while we're in our alpha release phase. These are primarily geared toward QIIME developers or users who are interested in experimenting with an alpha version of QIIME 2. Our documentation will move to qiime.org when we transition to our beta release phase, and installation will be much simpler. These instructions currently will not work on Windows.*
 
 This document describes how to install the QIIME 2 framework and some QIIME 2 interfaces and plugins. It then illustrates how to use the system to do a basic analysis on test data files using [q2cli](https://github.com/qiime2/q2cli), a QIIME 2 command line interface. To run this demo, you'll need to install [Miniconda](http://conda.pydata.org/miniconda.html) if you don't already have it installed.
 
@@ -12,20 +12,20 @@ cd qiime2-test
 ```
 
 Next, download these demo ``.qza`` (QIIME zipped artifact) files to that directory:
- * [`feature-table-frequency.qza`](https://raw.githubusercontent.com/qiime2/q2-types/0.0.1/q2_types/tests/data/feature-table-frequency.qza)
- * [`phylogeny.qza`](https://raw.githubusercontent.com/qiime2/q2-types/0.0.1/q2_types/tests/data/phylogeny.qza)
+ * [`feature-table-frequency.qza`](https://raw.githubusercontent.com/qiime2/q2-types/0.0.2/q2_types/tests/data/feature-table-frequency.qza)
+ * [`phylogeny.qza`](https://raw.githubusercontent.com/qiime2/q2-types/0.0.2/q2_types/tests/data/phylogeny.qza)
  * [`q2-demo-sample-md.tsv`](https://dl.dropboxusercontent.com/u/2868868/q2-demo-sample-md.tsv)
 
 (with `curl`):
  ```bash
-curl -sO https://raw.githubusercontent.com/qiime2/q2-types/0.0.1/q2_types/tests/data/feature-table-frequency.qza
-curl -sO https://raw.githubusercontent.com/qiime2/q2-types/0.0.1/q2_types/tests/data/phylogeny.qza
+curl -sO https://raw.githubusercontent.com/qiime2/q2-types/0.0.2/q2_types/tests/data/feature-table-frequency.qza
+curl -sO https://raw.githubusercontent.com/qiime2/q2-types/0.0.2/q2_types/tests/data/phylogeny.qza
 curl -sO https://dl.dropboxusercontent.com/u/2868868/q2-demo-sample-md.tsv
  ```
 
 # Install QIIME 2 framework and command line interface
 
-First we'll install ``qiime``, which is the QIIME 2 framework, and ``q2cli``, which is the QIIME 2 command line interface, in a new Python 3 conda environment.
+First we'll install ``qiime``, which is the QIIME 2 framework, and ``q2cli``, which is a QIIME 2 command line interface, in a new Python 3 conda environment.
 
 ```bash
 conda create -n q2test -c qiime2 python=3.5 qiime q2cli
@@ -54,6 +54,8 @@ If you call ``qiime --help`` again, you'll see that you now have a new command a
 qiime feature-table --help
 ```
 
+You also see some other information about the plugin here, including its website, how it should be cited, and how users can get technical support with the plugin.
+
 Install the ``q2-diversity`` plugin as well. You'll then have three plugins installed.
 
 ```bash
@@ -68,7 +70,7 @@ Now you're ready to run a command that performs an analysis. The ``qiime diversi
 qiime diversity core-metrics --i-table feature-table-frequency.qza --i-phylogeny phylogeny.qza --p-counts-per-sample 100 --o-faith-pd-vector pd --o-unweighted-unifrac-pcoa-results uu-pc.qza --output-dir cm-output
 ```
 
-At this stage you will have generated data as QIIME Zipped Artifact (``.qza``) files. The `pd.qza` and `uu-pc.qza` files, which we explicitly specified the names for, will be written to your current working directory, and the eight remaining output files will be placed in your `cm-output` directory that was created by using `q2cli`'s optional `--output-dir` option. File paths for all output artifacts and visualizations (i.e., parameters beginning with ``--o-``) are optional: you can specify them if you'd like explicit control over the path they will be written to, or you can not specify them and they will be written to the directory specified by ``--output-dir`` with a default name. We kept the `pd.qza` and `uu-pc.qza` files in the current directory for use later in this tutorial.
+At this stage you will have generated data as QIIME Zipped Artifact (``.qza``) files. The `pd.qza` and `uu-pc.qza` files, which we explicitly specified the names for, will be written to your current working directory, and the eight remaining output files will be placed in your `cm-output` directory that was created by using `q2cli`'s optional `--output-dir` option. File paths for all output artifacts and visualizations (i.e., parameters beginning with ``--o-``) are optional: you can specify them if you'd like explicit control over the path they will be written to, or you can not specify them and they will be written to the directory specified by ``--output-dir`` with a default name. We had `pd.qza` and `uu-pc.qza` be written in the current directory, for convenience of use later in this tutorial.
 
 QIIME plugins also provide *visualizers* to help with interpretation of these data. We'll apply two visualizers here, and then learn how to interact with them directly. First, we'll install the [Emperor](http://biocore.github.io/emperor/) QIIME plugin:
 
@@ -76,7 +78,13 @@ QIIME plugins also provide *visualizers* to help with interpretation of these da
 conda install -c qiime2 -c biocore q2-emperor
 ```
 
-We'll then generate one alpha diversity visualization, and one beta diversity ordination visualization:
+You can call the Emperor plugin with its ``--help`` option to see what actions it can perform (i.e., what its subcommands are). Note that the help also includes the reference that users should cite if they use this plugin.
+
+```bash
+qiime emperor --help
+```
+
+We'll next generate one alpha diversity visualization, and one beta diversity ordination visualization:
 
 ```bash
 qiime diversity alpha-compare --i-alpha-diversity pd.qza --m-metadata-file q2-demo-sample-md.tsv --m-metadata-category SampleType --o-visualization pd-compare
