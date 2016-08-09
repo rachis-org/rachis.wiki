@@ -1,6 +1,6 @@
 *This document is a work in progress, and serves as basic instructions for creating a QIIME 2 plugin. The draft will be completed during our alpha release phase.*
 
-Creating a QIIME 2 plugin allows you to provide microbiome analysis functionality to QIIME 2 users. A plugin can be a standalone software project, or you can make a few small additions to your existing software project to make it a QIIME 2 plugin. Creating a single QIIME 2 plugin will make your functionality accessible through any QIIME 2 interface, including [[QIIME-Studio]] (a graphical user interface), [q2cli](https://github.com/qiime2/q2cli) (a QIIME 2 command line interface), and the [[Artifact-API]] (ideal for interactive use, for example in [Jupyter Notebooks](http://jupyter.org)).
+Creating a QIIME 2 plugin allows you to provide microbiome analysis functionality to QIIME 2 users. A plugin can be a standalone software project, or you can make a few small additions to your existing software project to make it a QIIME 2 plugin. Creating a single QIIME 2 plugin will make your functionality accessible through any QIIME 2 interface, including [QIIME Studio](https://github.com/qiime2/qiime-studio) (a graphical user interface), [q2cli](https://github.com/qiime2/q2cli) (a QIIME 2 command line interface), and the [[Artifact API]] (ideal for interactive use, for example in [Jupyter Notebooks](http://jupyter.org)).
 
 # Overview
 
@@ -13,13 +13,62 @@ There are several high-level steps to creating a QIIME 2 plugin:
 
 These steps are covered in detail in this document.
 
-Writing a simple QIIME 2 plugin should be a very straight-forward process. For example, the [``q2-emperor``](https://github.com/qiime2/q2-emperor) plugin, which connects [Emperor](https://github.com/biocore/emperor) to QIIME 2, is written in only around 100 lines of code. It is a standalone plugin that defines how and which functionality in Emperor should be accessible through QIIME 2. Plugins will vary in their complexity. For example, a plugin that defines a lot of new functionality would likely be quite a bit bigger. [``q2-diversity``](https://github.com/qiime2/q2-diversity) is a good example of this. Unlike ``q2-emperor``, there is some specific functionality (and associated unit tests) defined in this project, and it depends on several other Python 3 compatible libraries.
+Writing a simple QIIME 2 plugin should be a very straightforward process. For example, the [``q2-emperor``](https://github.com/qiime2/q2-emperor) plugin, which connects [Emperor](https://github.com/biocore/emperor) to QIIME 2, is written in only around 100 lines of code. It is a standalone plugin that defines how and which functionality in Emperor should be accessible through QIIME 2. Plugins will vary in their complexity. For example, a plugin that defines a lot of new functionality would likely be quite a bit bigger. [``q2-diversity``](https://github.com/qiime2/q2-diversity) is a good example of this. Unlike ``q2-emperor``, there is some specific functionality (and associated unit tests) defined in this project, and it depends on several other Python 3 compatible libraries.
 
 Before starting to write a plugin, you should [install QIIME 2 and some plugins](https://github.com/qiime2/qiime2/wiki/Installing-and-using-QIIME-2) to familiarize yourself with the system and to provide a means for testing your plugin.
 
-The discussion below will refer to the [``q2-diversity``](https://github.com/qiime2/q2-diversity) plugin for examples. This plugin will serve as a reference as you define your own QIIME 2 plugins. If you have questions related to plugin development, please post to the [QIIME 2 issue tracker](https://github.com/qiime2/qiime2/issues).
+# Initializing a plugin package
 
-# Creating a plugin
+For convenience, tools are provided to help developers initialize a QIIME 2 plugin package. An initialized plugin includes examples of functionality that can be executed out of the box (no changes to the plugin's code are required!). Once you are familiar with the example functionality provided in the plugin, you can update relevant sections of the plugin to support your own functionality. There are comments in the generated plugin code indicating relevant sections to remove or update, and this document describes each plugin component in detail below.
+
+**Note:** QIIME 2 does not place restrictions on how a plugin package is structured. The plugin initializer tool uses the package structure and conventions present in other QIIME 2 plugins. This package structure is simply a recommendation and a starting point for developing your own plugin; feel free to modify the initialized plugin as necessary or desired.
+
+The easiest way to initialize a plugin package is via [q2cli's](https://github.com/qiime2/q2cli) `qiime tools plugin-init` command. For example, to initialize a plugin package directory in your current working directory:
+
+```bash
+qiime tools plugin-init
+```
+
+Use the ``--output-dir`` option to create a plugin directory in a location other than the current working directory.
+
+After running the above command, you will be prompted to enter several pieces of information about your plugin, including the plugin name, description, author details, etc. **Defaults are provided as examples only**; you must provide the relevant information about your plugin. The prompts only gather basic information about your plugin so a functioning package can be initialized. There are other pieces of the plugin that can be manually configured (detailed below).
+
+Assuming all default values were used in response to the above command's prompts, you should see that a ``q2-my-plugin`` directory was created in your current working directory. This directory contains the initialized plugin package based on the information you provided.
+
+The plugin includes some example functionality that you can try out (for example, using ``q2cli``). If you intend to use the plugin's example functionality, install [q2-dummy-types](https://github.com/qiime2/q2-dummy-types), which provides the semantic types used by the plugin:
+
+```bash
+conda install -c qiime2 q2-dummy-types
+```
+
+Next, navigate to the plugin directory that was created and install the plugin in development mode:
+
+```bash
+cd q2-my-plugin
+pip install -e .
+```
+
+To see that the plugin is discoverable by QIIME, run:
+
+```bash
+qiime
+```
+
+You should see ``my-plugin`` listed as one of the available commands. To see the available plugin commands:
+
+```bash
+qiime my-plugin --help
+```
+
+Once you are done exploring the plugin's example functionality, you are now ready to remove the example functionality from the plugin and update it with your own functionality. The relevant sections of the code that need to change are commented.
+
+The following sections describe various plugin components, configuration, and how to define your own functionality. As you read through the following sections, it may be useful to refer back to the example functionality defined in the plugin to see how it is implemented.
+
+**Note:** The initialized plugin also includes some basic continuous integration configuration for [Travis CI](https://travis-ci.org/), including flake8 linting/style-checking and a nose command for running unit tests (you'll need to enable Travis CI on your repository for your tests to be run). There aren't any unit tests included in the initialized plugin; plugin developers are encouraged to add unit tests for their plugin's functionality. The initialized plugin's code is flake8-compliant.
+
+# Plugin components
+
+The following discussion will refer to the [``q2-diversity``](https://github.com/qiime2/q2-diversity) plugin as an example. This plugin will serve as a reference as you define your own QIIME 2 plugins, in addition to the initialized plugin you created above. See the instructions [here](https://github.com/qiime2/qiime2/wiki#programming-with-qiime-2) if you have questions related to plugin development.
 
 ## Define functionality
 
@@ -29,14 +78,14 @@ This section will describe how to define Python 3 functions that can be converte
 
 ### Create a function that will be registered as a ``Method``
 
-A function that can be registered as a ``Method`` will have a Python 3 API, and the inputs and outputs for that function will be annotated with their data types using [mypy syntax](http://mypy-lang.org/) (mypy annotation does not impact functionality though the syntax is new to Python 3, so these can be added to existing functions in your Python 3 software project). An example is [``q2_diversity.beta_phylogenetic``](https://github.com/qiime2/q2-diversity/blob/0.0.1/q2_diversity/_beta.py#L28), which takes a ``biom.Table``, an ``skbio.TreeNode`` and a ``str`` as input, and produces an ``skbio.DistanceMatrix`` as output. The signature for this function is:
+A function that can be registered as a ``Method`` will have a Python 3 API, and the inputs and outputs for that function will be annotated with their data types using [mypy syntax](http://mypy-lang.org/) (mypy annotation does not impact functionality though the syntax is new to Python 3, so these can be added to existing functions in your Python 3 software project). An example is [``q2_diversity.beta_phylogenetic``](https://github.com/qiime2/q2-diversity/blob/0.0.2/q2_diversity/_beta.py#L28), which takes a ``biom.Table``, an ``skbio.TreeNode`` and a ``str`` as input, and produces an ``skbio.DistanceMatrix`` as output. The signature for this function is:
 
 ```python
 def beta_phylogenetic(table: biom.Table, phylogeny: skbio.TreeNode,
                       metric: str)-> skbio.DistanceMatrix:
 ```
 
-As far as QIIME is concerned, it doesn't matter what happens inside this function (as long as it adheres to the contract defined by the signature regarding the input and output types). For example, [``q2_diversity.beta_phylogenetic``](https://github.com/qiime2/q2-diversity/blob/0.0.1/q2_diversity/_beta.py#L28) is making some calls to the ``skbio`` and ``biom`` APIs, but it could be doing anything, including making system calls (if your plugin is wrapping a command line application), calling an R library, etc.
+As far as QIIME is concerned, it doesn't matter what happens inside this function (as long as it adheres to the contract defined by the signature regarding the input and output types). For example, [``q2_diversity.beta_phylogenetic``](https://github.com/qiime2/q2-diversity/blob/0.0.2/q2_diversity/_beta.py#L28) is making some calls to the ``skbio`` and ``biom`` APIs, but it could be doing anything, including making system calls (if your plugin is wrapping a command line application), calling an R library, etc.
 
 ### Create a function that will be registered as a ``Visualizer``
 
@@ -48,7 +97,7 @@ Next, at least one ``index.*`` file must be written to ``output_dir`` by the fun
 
 Finally, the function cannot return anything, and its return type should be annotated as ``None``.
 
-[``q2_diversity.alpha_compare``](https://github.com/qiime2/q2-diversity/blob/0.0.1/q2_diversity/_alpha.py#L69) is an example of a function that can be registered as a ``Visualizer``. In addition to its ``output_dir``, it takes alpha diversity results in a ``pandas.Series`` and sample metadata in a ``qiime.MetadataCategory`` and creates several different files (figures and tables) that are linked and/or presented in an ``index.html`` file. The signature of this function is:
+[``q2_diversity.alpha_compare``](https://github.com/qiime2/q2-diversity/blob/0.0.2/q2_diversity/_alpha.py#L69) is an example of a function that can be registered as a ``Visualizer``. In addition to its ``output_dir``, it takes alpha diversity results in a ``pandas.Series`` and sample metadata in a ``qiime.MetadataCategory`` and creates several different files (figures and tables) that are linked and/or presented in an ``index.html`` file. The signature of this function is:
 
 ```python
 def alpha_compare(output_dir: str, alpha_diversity: pd.Series,
@@ -81,7 +130,13 @@ The ``name`` parameter is the name that users will use to access your plugin fro
 
 ``package`` should be the Python package name for your plugin.
 
-This can happen anywhere in your project, but by convention this will be done in a file called ``plugin_setup.py``. For an example, see [``q2_diversity/plugin_setup.py``](https://github.com/qiime2/q2-diversity/blob/0.0.1/q2_diversity/plugin_setup.py).
+While not shown in the previous example, plugin developers can optionally provide the following parameters to ``qiime.plugin.Plugin``:
+
+* ``citation_text``: free text describing how users should cite the plugin and/or the underlying tools it wraps. If not provided, users are told to cite the ``website``.
+
+* ``user_support_text``: free text describing how users should get help with the plugin (e.g. issue tracker, StackOverflow tag, mailing list, etc.). If not provided, users are referred to the ``website`` for support.
+
+The ``Plugin`` object can live anywhere in your project, but by convention it will be in a file called ``plugin_setup.py``. For an example, see [``q2_diversity/plugin_setup.py``](https://github.com/qiime2/q2-diversity/blob/0.0.2/q2_diversity/plugin_setup.py).
 
 ## Registering an ``Action``
 
@@ -115,7 +170,7 @@ The values being provided are:
 
 ``function``: The function to be registered as a method.
 
-``inputs``: A dictionary indicating the parameter name and its *semantic type*, for each input ``Artifact``. These semantic types differ from the data types that you provided in your ``mypy`` annotation of the input, as semantic types describe the data, where the data types indicate the structure of the data. The currently available semantic types are listed in [[Semantic-types]], along with a discussion of the motivation for defining semantic types. In the example above we're indicating that the ``table`` parameter must be a ``FeatureTable`` of ``Frequency`` (i.e. counts), and that the ``phylogeny`` parameter must be a ``Phylogeny``.  Notice that the keys in ``inputs`` map directly to the parameter names in ``q2_diversity.beta_phylogenetic``.
+``inputs``: A dictionary indicating the parameter name and its *semantic type*, for each input ``Artifact``. These semantic types differ from the data types that you provided in your ``mypy`` annotation of the input, as semantic types describe the data, where the data types indicate the structure of the data. The currently available semantic types are listed in [[Semantic types]], along with a discussion of the motivation for defining semantic types. In the example above we're indicating that the ``table`` parameter must be a ``FeatureTable`` of ``Frequency`` (i.e. counts), and that the ``phylogeny`` parameter must be a ``Phylogeny``.  Notice that the keys in ``inputs`` map directly to the parameter names in ``q2_diversity.beta_phylogenetic``.
 
 ``parameters``: A dictionary indicating the parameter name and its *semantic type*, for each input ``Parameter``. These parameters are primitive values (i.e., non-``Artifacts``). In the example above, we're indicating that the ``metric`` should be a string from a specific set (in this case, the set of known phylogenetic beta diversity metrics).
 
@@ -138,7 +193,7 @@ Registering ``q2_diversity.alpha_compare`` as a ``Visualizer`` looks like the fo
 ```python
 plugin.visualizers.register_function(
     function=q2_diversity.alpha_compare,
-    inputs={'alpha_diversity': AlphaDiversity},
+    inputs={'alpha_diversity': SampleData[AlphaDiversity]},
     parameters={'metadata': MetadataCategory},
     name='Alpha diversity comparisons',
     description=("Visually and statistically compare groups of alpha diversity"
@@ -159,8 +214,16 @@ setup(
 )
 ```
 
-The parameter you care about here is the ``entry_points`` dictionary. The relevant key in this dictionary will always be ``'qiime.plugins'``, and the value will be a single element list containing a string formatted as ``<package-name>=<import-path>:<instance-name>``. ``<package-name>`` is the name of the package (matching the value passed for ``name`` in this call to ``setup``); ``<import-path>`` is the import path for the ``Plugin`` instance you created above; and ``<instance-name>`` is the name for the ``Plugin`` instance you created above.
+The relevant key in the ``entry_points`` dictionary will be ``'qiime.plugins'``, and the value will be a single element list containing a string formatted as ``<distribution-name>=<import-path>:<instance-name>``. ``<distribution-name>`` is the name of the Python package distribution (matching the value passed for ``name`` in this call to ``setup``); ``<import-path>`` is the import path for the ``Plugin`` instance you created above; and ``<instance-name>`` is the name for the ``Plugin`` instance you created above.
+
+# Advanced plugin development
+
+## Defining semantic types, data layouts, and view readers/writers
+
+This section is currently stubbed and will be completed during the alpha release phase. For examples of plugins that define semantic types, data layouts, and view readers/writers, see [q2-dummy-types](https://github.com/qiime2/q2-dummy-types) and [q2-types](https://github.com/qiime2/q2-types). `q2-dummy-types` provides simple examples with heavily-commented code, and `q2-types` provides more complex types for bioinformatics/microbiome analyses.
 
 # Example plugins
 * [q2-emperor](https://github.com/qiime2/q2-emperor): This is a simple plugin that is defined as a stand-alone package. It provides QIIME 2 access to functionality defined in [Emperor](https://github.com/biocore/emperor).
 * [q2-diversity](https://github.com/qiime2/q2-diversity): This is a more complex plugin, where the plugin is defined in the same package as the functionality that it's providing access to.
+* [q2-dummy-types](https://github.com/qiime2/q2-dummy-types): This is a simple plugin defining dummy QIIME 2 types to serve as examples for plugin developers creating their own semantic types.
+* [q2-types](https://github.com/qiime2/q2-types): This is a more complex plugin defining real-world QIIME 2 types for bioinformatics/microbiome analyses.
