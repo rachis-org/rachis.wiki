@@ -12,14 +12,14 @@ cd qiime2-test
 ```
 
 Next, download these demo ``.qza`` (QIIME zipped artifact) files to that directory:
- * [`feature-table-frequency.qza`](https://raw.githubusercontent.com/qiime2/q2-types/0.0.2/q2_types/tests/data/feature-table-frequency.qza)
- * [`phylogeny.qza`](https://raw.githubusercontent.com/qiime2/q2-types/0.0.2/q2_types/tests/data/phylogeny.qza)
+ * [`feature-table-frequency.qza`](https://dl.dropboxusercontent.com/u/2868868/data/qiime2/feature-table-frequency.qza)
+ * [`phylogeny.qza`](https://dl.dropboxusercontent.com/u/2868868/data/qiime2/phylogeny.qza)
  * [`q2-demo-sample-md.tsv`](https://dl.dropboxusercontent.com/u/2868868/q2-demo-sample-md.tsv)
 
 (with `curl`):
  ```bash
-curl -sO https://raw.githubusercontent.com/qiime2/q2-types/0.0.2/q2_types/tests/data/feature-table-frequency.qza
-curl -sO https://raw.githubusercontent.com/qiime2/q2-types/0.0.2/q2_types/tests/data/phylogeny.qza
+curl -sO https://dl.dropboxusercontent.com/u/2868868/data/qiime2/feature-table-frequency.qza
+curl -sO https://dl.dropboxusercontent.com/u/2868868/data/qiime2/phylogeny.qza
 curl -sO https://dl.dropboxusercontent.com/u/2868868/q2-demo-sample-md.tsv
  ```
 
